@@ -208,7 +208,35 @@ switchTab=function(t){
       codeRowsHtml+='<tr><td style="mso-number-format:\\@">'+escHtml(code)+'</td><td>'+(qr?'<img width="100" height="100" src="'+qr+'">':"QR: "+code)+'</td><td>'+(bar?bar:"CODE128: "+code)+'</td></tr>';
     }
     const info=[["Coupon Name",d.couponName],["Coupon Type",d.type],["Coupon Mode","Unique Code"],["Discount Value",value(d)],["Minimum Spend",d.minimum||""],["Applicable Products",(d.items||[]).join(", ")],["Applicable Stores",d.storeScope||""],["Valid From",d.start||""],["Valid Until",d.end||""],["Usage Instructions",d.description||""]];
-    const html='<!doctype html><html><head><meta charset="utf-8"><title>Coupon Codes</title></head><body><table border="1"><tr><th colspan="2">Coupon Info</th></tr>'+info.map(r=>'<tr><td>'+escHtml(r[0])+'</td><td>'+escHtml(r[1])+'</td></tr>').join("")+'</table><br><table border="1"><tr><th>Coupon Code</th><th>QR Code</th><th>Code 128 Barcode</th></tr>'+codeRowsHtml+'</table></body><script>
+    const html='<!doctype html><html><head><meta charset="utf-8"><title>Coupon Codes</title></head><body><table border="1"><tr><th colspan="2">Coupon Info</th></tr>'+info.map(r=>'<tr><td>'+escHtml(r[0])+'</td><td>'+escHtml(r[1])+'</td></tr>').join("")+'</table><br><table border="1"><tr><th>Coupon Code</th><th>QR Code</th><th>Code 128 Barcode</th></tr>'+codeRowsHtml+'</table><script>
+/* V11: enforce visibly disabled deferred pricing options after all form re-renders. */
+(function(){
+  function lockDeferredPricing(){
+    const section=document.getElementById("pricingRules");
+    if(!section)return;
+    section.classList.add("feature-disabled");
+    section.style.opacity="0.42";
+    section.style.filter="grayscale(1)";
+    section.style.pointerEvents="none";
+    section.setAttribute("aria-disabled","true");
+    section.querySelectorAll("input,select,textarea,button").forEach(el=>{
+      el.disabled=true;
+      el.checked=false;
+      el.tabIndex=-1;
+    });
+    section.querySelectorAll(".label").forEach(el=>el.classList.remove("required"));
+  }
+  const run=()=>{
+    lockDeferredPricing();
+    const section=document.getElementById("pricingRules");
+    if(section&&window.MutationObserver){
+      new MutationObserver(lockDeferredPricing).observe(section,{childList:true,subtree:true,attributes:true,attributeFilter:["disabled","checked"]});
+    }
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();
+  window.addEventListener("load",lockDeferredPricing,{once:true});
+})();
+</script></body><script>
 /* V8: printable coupon-code export. Replaces the legacy six-column export. */
 (function(){
   function h(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
