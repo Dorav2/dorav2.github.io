@@ -249,11 +249,36 @@ function renderControlEdit(){if(role!=="hq"){nav("report");return}let g=groupBy(
  let status=processing?notice("积分合并中，合并开始后不可关闭或拆分。",true):locked?notice("已使用共享积分，积分管控项为只读开启。"):"";
  $("#page").innerHTML=head(groupEditId?"编辑管控规则":"添加管控规则","",'<button class="btn" onclick="nav(\'control\')">返回</button>')+status+'<div class="control-panel"><h2>基本信息</h2><div class="field control-rule-name"><label class="required">管控规则名称</label><input id="ruleName" value="'+esc(groupName)+'" '+(processing?"disabled":"")+' placeholder="请输入" maxlength="40"></div></div><div class="control-panel"><h2>门店基础管理</h2><div class="control-grid">'+panels+'</div><div class="control-actions"><button class="btn" onclick="nav(\'control\')">取消</button><button class="btn primary" '+(processing?"disabled":"")+' onclick="saveControl()">保存</button></div></div>';
 }
-function confirmMerge(kind,ss,action){if(!membershipReady()){toast(membershipHint(),true);return}let enable=kind==="enable";let body=enable?'<p style="line-height:1.7">开启后，关联门店的会员积分将合并至连锁积分账户，积分规则及会员积分统一由总部管理，门店不可手动修改积分。</p><p style="line-height:1.7">积分合并开始后不可关闭管控或拆分积分，请确认是否继续。</p>':'<p style="line-height:1.7">本次关联的独立积分门店将加入连锁积分共享体系，历史有效积分将合并至连锁账户。积分合并开始后不可拆分，请确认是否继续。</p><div class="task-step"><span>本次新加入门店</span><b>'+esc(ss.map(v=>stores[v]).join("、"))+'</b></div>';modal(enable?"确认开启积分管控":"确认合并门店积分",body,enable?"确认开启":"确认合并",()=>{if(!membershipReady()){closeModal();toast(membershipHint(),true);return}closeModal();action()})}
+function confirmMerge(kind,ss,action){if(!membershipReady()){toast(membershipHint(),true);return}modal("确认开启积分管控",'<p style="line-height:1.7">开启后，关联门店的会员积分将合并至连锁积分账户，积分规则及会员积分统一由总部管理，门店不可手动修改积分。</p><p style="line-height:1.7">积分合并开始后不可关闭管控或拆分积分，请确认是否继续。</p>',"确认开启",()=>{if(!membershipReady()){closeModal();toast(membershipHint(),true);return}closeModal();action()})}
 function storesLabel(s){return stores[s]}
 function mergeStores(ss,done){let vals=users.filter(u=>u.shop!==singleStore).map(u=>[u.id,ss.reduce((a,s)=>a+bal(u.id,s),0)]);ss.forEach(s=>pendingStores.add(s));let run=mergeRun;render();toast("积分合并中");setTimeout(()=>{if(run!==mergeRun)return;vals.forEach(([id,v])=>{if(v>0)addLedger(id,"SYS","积分合并",v,"","系统")});ss.forEach(s=>pendingStores.delete(s));done();render();toast("积分合并成功，已加入连锁共享账户")},1400)}
 function saveControl(){if(groupDraft&&!membershipReady()){toast(membershipHint(),true);return}let g=groupBy(groupEditId),name=$("#ruleName").value.trim();if(!name){toast("请输入管控规则名称",true);return}if(g?.state==="merging")return;if(!g){g={id:"g"+(Date.now()),name,state:"off",locked:false};groups.push(g);groupEditId=g.id}let join=storesOf(g.id).filter(s=>!shared(s));if(groupDraft&&g.state==="off"){g.name=name;if(!join.length){g.state="on";g.locked=false;page="control";render();toast("规则已开启，暂无待合并门店");return}g.state="merging";g.locked=true;page="control";mergeStores(join,()=>{g.state="on"});return}if(!groupDraft&&!g.locked)g.state="off";g.name=name;page="control";render();toast("管控规则已保存")}
-function associateStores(id){let g=groupBy(id);if(g.state==="merging"||pendingStores.size){toast("合并期间不可变更关联门店",true);return}let rows=chainStores.map(s=>{let current=storeGroup[s]===id;return '<label class="picker-row points-mode-row"><input type="checkbox" id="as-'+s+'" '+(current?'checked disabled':'')+'><span>'+stores[s]+'</span><span>'+esc(getGroup(s).name)+'</span>'+pointsModeBadge(s)+'</label>'}).join("");modal("关联门店",'<div><div class="points-mode-row points-mode-head"><span></span><span>门店名称</span><span>当前管控规则</span><span>积分模式</span></div>'+rows+'</div>',"确认",()=>{let picked=chainStores.filter(s=>storeGroup[s]!==id&&$("#as-"+s).checked);if(!picked.length){closeModal();return}let conflicts=picked.filter(s=>shared(s)&&g.state==="off"),valid=picked.filter(s=>!conflicts.includes(s));let execute=()=>{let join=valid.filter(s=>!shared(s)&&g.state==="on");let move=()=>{for(let s of valid)storeGroup[s]=id;if(join.length){g.locked=true;mergeStores(join,()=>{})}else{render();toast("关联成功，不重复合并")}};if(join.length)confirmMerge("associate",join,move);else move()};closeModal();if(conflicts.length){modal("检测到部分门店将被跳过",notice("以下门店已使用共享积分，不能转入使用独立积分的管控规则。",true)+'<div>'+conflicts.map(s=>stores[s]).join("、")+'</div>',"跳过并继续",()=>{closeModal();if(valid.length)execute();else toast("无可关联门店",true)});return}execute()})}
+function associateStores(id,selected=[]){
+ let g=groupBy(id);if(g.state==="merging"||pendingStores.size){toast("合并期间不可变更关联门店",true);return}
+ let rows=chainStores.map(s=>{let current=storeGroup[s]===id;return '<label class="picker-row points-mode-row"><input type="checkbox" id="as-'+s+'" '+(current?'checked disabled':selected.includes(s)?'checked':'')+'><span>'+stores[s]+'</span><span>'+esc(getGroup(s)?.name||"未关联")+'</span>'+pointsModeBadge(s)+'</label>'}).join("");
+ modal("关联门店",'<div><div class="points-mode-row points-mode-head"><span></span><span>门店名称</span><span>当前管控规则</span><span>积分模式</span></div>'+rows+'</div>',"确认",()=>{
+  let picked=chainStores.filter(s=>storeGroup[s]!==id&&$("#as-"+s).checked);if(!picked.length){closeModal();return}
+  if(!validateAssociation(id,picked))return;
+  let join=picked.filter(s=>!shared(s)&&g.state==="on"),existing=picked.filter(s=>storeGroup[s]);
+  let warning=notice("一个门店只能关联一个管控规则。保存后将替换原管控规则关联。"+(join.length?"<br>关联后，门店的会员积分将合并至连锁积分账户，合并开始后不可拆分。":""),true);
+  let table='<div class="table-wrap" style="margin-top:16px"><table class="table"><thead><tr><th>门店名称</th><th>管控规则</th></tr></thead><tbody>'+picked.map(s=>'<tr><td>'+esc(stores[s])+'</td><td>'+esc(getGroup(s)?.name||"未关联")+'</td></tr>').join("")+'</tbody></table></div>';
+  modal(existing.length?"检测到以下门店已关联管控规则":"确认关联门店",warning+table,"关联全部并保存",()=>{
+   if(!validateAssociation(id,picked))return;
+   let newly=picked.filter(s=>!shared(s)&&groupBy(id).state==="on");
+   closeModal();for(let s of picked)storeGroup[s]=id;
+   if(newly.length){g.locked=true;mergeStores(newly,()=>{})}else{render();toast("关联成功")}
+  });
+  // Cancel returns to the picker with the current selection, without saving.
+  $("#modalRoot .modal-footer .btn").onclick=()=>associateStores(id,picked);
+  $("#modalRoot .modal-title .x").onclick=()=>associateStores(id,picked);
+ })
+}
+function validateAssociation(id,picked){
+ let target=groupBy(id);if(target.state==="merging"||pendingStores.size){toast("合并期间不可变更关联门店",true);return false}
+ if(target.state==="off"&&picked.some(shared)){toast("已使用共享积分的门店不可关联至未开启积分管控的规则",true);return false}
+ if(target.state==="on"&&!membershipReady()){toast(membershipHint(),true);return false}
+ return true
+}
 let sampleTx=null;
 function renderMemberList(){let list=scopeUsers().filter(u=>!memberSearch||u.name.toLowerCase().includes(memberSearch.toLowerCase())||u.phone.includes(memberSearch));$("#page").innerHTML=head("会员清单","")+'<div class="member-list-filters"><input id="memberSearch" aria-label="搜索会员" placeholder="会员姓名 / 手机号" value="'+esc(memberSearch)+'" oninput="searchMembers(this.value)"></div><div id="memberListRows">'+memberListTable(list)+'</div>'}
 function memberListTable(list){return '<div class="table-wrap"><table class="table"><thead><tr><th>会员姓名</th><th>会员手机号</th><th>会员编号</th><th>入会日期</th><th>'+ (role==="hq"?"积分余额（汇总）":"积分余额")+'</th><th>操作</th></tr></thead><tbody>'+list.map(u=>'<tr><td>'+esc(u.name)+'</td><td>'+masked(u.phone)+'</td><td>'+u.id+'</td><td>'+u.since+'</td><td>'+f(bal(u.id))+'</td><td><button class="link" onclick="openMember(\''+u.id+'\')">详情</button>'+(canModify()?'<button class="link" style="margin-left:12px" onclick="showModify(\''+u.id+'\')">改积分</button>':'')+'</td></tr>').join("")+'</tbody></table></div>'}
