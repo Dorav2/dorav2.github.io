@@ -225,7 +225,68 @@ switchTab=function(t){
     let rows="";
     for(const c of codes){const code=String(c.code).padStart(12,"0"),qr=await qrData(code),bar=barcodeData(code),status=c.status==="已核销"?"已核销":(d.status==="已结束"?"已失效":c.status||"未核销");rows+='<tr><td style="mso-number-format:\\@">'+h(code)+'</td><td>'+(qr?'<img src="'+qr+'" width="100" height="100">':'二维码内容：'+h(code))+'</td><td>'+(bar?'<img src="'+bar+'" height="52">':'Code 128：'+h(code))+'</td><td>'+h(status)+'</td><td>'+h(c.time||"")+'</td><td>'+h(c.store||"")+'</td></tr>';}
     const table='<table class="codes"><tr><th>券码</th><th>二维码</th><th>Code 128条形码</th><th>状态</th><th>核销时间</th><th>核销门店</th></tr>'+rows+'</table>';
-    const html='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px}table{border-collapse:collapse;margin:0 0 22px}th,td{border:1px solid #999;padding:7px;text-align:left;vertical-align:middle}.info th{background:#f2f2f2;width:150px}.codes th{background:#f2f2f2;white-space:nowrap}.codes td{text-align:center}.codes td:first-child{text-align:left;mso-number-format:"\\\\@"}</style></head><body>'+info+table+'</body><script>
+    const html='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px}table{border-collapse:collapse;margin:0 0 22px}th,td{border:1px solid #999;padding:7px;text-align:left;vertical-align:middle}.info th{background:#f2f2f2;width:150px}.codes th{background:#f2f2f2;white-space:nowrap}.codes td{text-align:center}.codes td:first-child{text-align:left;mso-number-format:"\\\\@"}</style></head><body>'+info+table+'</body></html>';
+    const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="优惠券_"+d.id+"_券码及印制信息.xls";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);notify("已导出优惠券信息及券码印制表");
+  };
+  document.addEventListener("click",function(e){const a=e.target.closest("#v7ExportLink,#v7ExportAll,[data-export-codes]");if(a){e.preventDefault();e.stopPropagation();window.exportCodes();}},true);
+})();
+</script></html>';
+    const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="Coupon_Codes_"+d.id+".xls";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+    notify("券码工作簿已导出；可用 Excel 打开");
+  }
+  window.exportCodes=exportCodesV7;
+
+  const priorSwitch=switchTab;
+  switchTab=function(t){
+    if(t!=="detail"&&t!=="claims"&&t!=="codes"){priorSwitch(t);return;}
+    tab=t;const d=current,b=$("detailBody");if(!d||!b)return;
+    document.querySelectorAll(".modal .tabs a").forEach(x=>x.classList.toggle("active",x.textContent===({detail:"基础信息",codes:"券码列表",claims:"领取记录"}[t])));
+    if(t==="detail"){
+      const grid=rows=>'<div class="detailgrid">'+rows.map(([k,v])=>'<div><b>'+k+'</b><span>'+esc(v)+'</span></div>').join("")+'</div>';
+      let html='<div class="detailsection">基础信息</div>'+grid([["优惠券名称",d.couponName],["优惠内容",value(d)],["优惠券模式",modes[d.mode]],["创建来源",d.source||"系统"],["活动时间",d.valid==="forever"?"永久有效":(d.start||"")+" 至 "+(d.end||"")],["优惠券说明",d.description||"—"]])+'<hr style="border:0;border-top:1px solid #eee"><div class="detailsection">使用规则</div>'+grid([["参与用户",d.mode==="member"?"会员":"全部用户"],["使用菜品",d.products==="partial"?(d.items||[]).join("、"):"全部菜品"],["券使用门槛",d.threshold==="amount"?d.minimum+" ฿":"无门槛"]]);
+      if(d.mode==="member"){
+        const n=(d.claims||[]).length,limit=d.limit==="limited"?d.total:"不限";
+        html+='<div class="detailsection actionhead">领取设置 <span><a id="v7ClaimsLink">查看领取记录</a></span></div>'+grid([["领取时间",(d.claimStart||"—")+" 至 "+(d.claimEnd||"—")],["发放总量",limit],["每人限领数量",d.perLimit==="unlimited"?"不限":(d.per||1)+" 张"],["累计领取数量",n]])+renderLinkTable(d);
+      }
+      if(d.mode==="code")html+='<div class="detailsection actionhead">券码管理 <span><a id="v7CodesLink">查看券码</a>　<a id="v7ExportLink">导出券码</a></span></div>'+grid([["生成数量",(d.codes||[]).length],["有效未核销数量",(d.codes||[]).filter(c=>codeStateV7(d,c)==="未核销").length],["已核销数量",(d.codes||[]).filter(c=>c.status==="已核销").length]]);
+      b.innerHTML=html;
+      if(d.mode==="member"){
+        $("v7CreateLink").onclick=()=>createCouponLink(d.id);$("v7ClaimsLink").onclick=()=>switchTab("claims");
+        b.querySelectorAll("[data-v7]").forEach(el=>el.onclick=()=>{const id=el.dataset.id,act=el.dataset.v7;if(act==="copy")copyCouponLink(d.id,id);if(act==="disable")disableCouponLink(d.id,id);if(act==="delete")deleteCouponLink(d.id,id);});
+      }
+      if(d.mode==="code"){$("v7CodesLink").onclick=()=>switchTab("codes");$("v7ExportLink").onclick=exportCodesV7;}
+    }
+    if(t==="claims"){
+      b.innerHTML='<div class="toolbar" style="margin-top:20px"><input id="claimSearch" placeholder="会员手机号/姓名" oninput="claimRowsV7()"><select id="claimSource" onchange="claimRowsV7()"><option value="">全部领取来源</option>'+ensureLinks(d).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("")+'</select></div><table><thead><tr><th>会员姓名</th><th>会员手机号</th><th>领取时间</th><th>领取来源</th><th>券状态</th></tr></thead><tbody id="claimRows"></tbody></table><div class="pager" id="claimCount"></div>';
+      window.claimRowsV7=showClaimRows;showClaimRows();
+    }
+    if(t==="codes"){
+      page=1;b.innerHTML='<div class="toolbar" style="margin-top:20px"><input id="codeSearch" placeholder="输入券码" oninput="page=1;codeRowsV7()"><select id="codeStatus" onchange="page=1;codeRowsV7()"><option value="">全部状态</option><option>未核销</option><option>已核销</option><option>已失效</option></select><button class="primary" id="v7ExportAll">导出有效券码</button></div><table><thead><tr><th>序号</th><th>券码</th><th>状态</th><th>核销时间</th><th>核销门店</th></tr></thead><tbody id="codeRows"></tbody></table><div class="pager" id="pager"></div>';
+      window.codeRowsV7=showCodeRows;$("v7ExportAll").onclick=exportCodesV7;showCodeRows();
+    }
+  };
+  window.claimRowsV7=showClaimRows;window.codeRowsV7=showCodeRows;
+  claim=function(){
+    const d=current,p=$("phone").value.trim(),today=new Date().toLocaleDateString("sv-SE");
+    const lid=activeChannel||ensureLinks(d).find(x=>x.isDefault)?.id||"general",link=activeLink(d,lid);
+    const per=d.perLimit==="unlimited"?Infinity:Math.max(1,+d.per||1),total=d.limit==="limited"?+d.total:Infinity;
+    if(!p||d.status!=="进行中"||!link||link.status!=="启用中"||today<(d.claimStart||"")||today>(d.claimEnd||"")||(d.claims||[]).filter(c=>c.phone===p).length>=per||(d.claims||[]).length>=total){alert("无法领取：请检查会员身份、领取时间、链接状态及数量限制");return;}
+    d.claims.push({phone:p,time:new Date().toLocaleString(),status:"未核销",channel:lid});persist();notify("领取成功");
+  };
+  openClaimLink=function(){
+    if(!location.hash.startsWith("#claim="))return;
+    const params=new URLSearchParams(location.hash.slice(1)),id=params.get("claim"),lid=params.get("channel")||params.get("link")||"";
+    const d=db.find(x=>x.id===id&&x.mode==="member");
+    if(!d){alert("未找到优惠券");return;}
+    const link=activeLink(d,lid)||ensureLinks(d).find(x=>x.isDefault);
+    if(d.status!=="进行中"||!link||link.status!=="启用中"){alert("该领券链接已停用或优惠券已结束");return;}
+    activeChannel=link.id;switchPortal("crm");current=d;go("claim");
+  };
+  window.addEventListener("hashchange",openClaimLink);
+})();
+</script></html>
+<script>
 /* V9: export a real XLSX workbook with two separate worksheets and embedded code images. */
 (function(){
   function h(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -306,64 +367,4 @@ switchTab=function(t){
   };
   document.addEventListener("click",function(e){const a=e.target.closest("#v7ExportLink,#v7ExportAll,[data-export-codes]");if(a){e.preventDefault();e.stopPropagation();window.exportCodes();}},true);
 })();
-</script></html>';
-    const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="优惠券_"+d.id+"_券码及印制信息.xls";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);notify("已导出优惠券信息及券码印制表");
-  };
-  document.addEventListener("click",function(e){const a=e.target.closest("#v7ExportLink,#v7ExportAll,[data-export-codes]");if(a){e.preventDefault();e.stopPropagation();window.exportCodes();}},true);
-})();
-</script></html>';
-    const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download="Coupon_Codes_"+d.id+".xls";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
-    notify("券码工作簿已导出；可用 Excel 打开");
-  }
-  window.exportCodes=exportCodesV7;
-
-  const priorSwitch=switchTab;
-  switchTab=function(t){
-    if(t!=="detail"&&t!=="claims"&&t!=="codes"){priorSwitch(t);return;}
-    tab=t;const d=current,b=$("detailBody");if(!d||!b)return;
-    document.querySelectorAll(".modal .tabs a").forEach(x=>x.classList.toggle("active",x.textContent===({detail:"基础信息",codes:"券码列表",claims:"领取记录"}[t])));
-    if(t==="detail"){
-      const grid=rows=>'<div class="detailgrid">'+rows.map(([k,v])=>'<div><b>'+k+'</b><span>'+esc(v)+'</span></div>').join("")+'</div>';
-      let html='<div class="detailsection">基础信息</div>'+grid([["优惠券名称",d.couponName],["优惠内容",value(d)],["优惠券模式",modes[d.mode]],["创建来源",d.source||"系统"],["活动时间",d.valid==="forever"?"永久有效":(d.start||"")+" 至 "+(d.end||"")],["优惠券说明",d.description||"—"]])+'<hr style="border:0;border-top:1px solid #eee"><div class="detailsection">使用规则</div>'+grid([["参与用户",d.mode==="member"?"会员":"全部用户"],["使用菜品",d.products==="partial"?(d.items||[]).join("、"):"全部菜品"],["券使用门槛",d.threshold==="amount"?d.minimum+" ฿":"无门槛"]]);
-      if(d.mode==="member"){
-        const n=(d.claims||[]).length,limit=d.limit==="limited"?d.total:"不限";
-        html+='<div class="detailsection actionhead">领取设置 <span><a id="v7ClaimsLink">查看领取记录</a></span></div>'+grid([["领取时间",(d.claimStart||"—")+" 至 "+(d.claimEnd||"—")],["发放总量",limit],["每人限领数量",d.perLimit==="unlimited"?"不限":(d.per||1)+" 张"],["累计领取数量",n]])+renderLinkTable(d);
-      }
-      if(d.mode==="code")html+='<div class="detailsection actionhead">券码管理 <span><a id="v7CodesLink">查看券码</a>　<a id="v7ExportLink">导出券码</a></span></div>'+grid([["生成数量",(d.codes||[]).length],["有效未核销数量",(d.codes||[]).filter(c=>codeStateV7(d,c)==="未核销").length],["已核销数量",(d.codes||[]).filter(c=>c.status==="已核销").length]]);
-      b.innerHTML=html;
-      if(d.mode==="member"){
-        $("v7CreateLink").onclick=()=>createCouponLink(d.id);$("v7ClaimsLink").onclick=()=>switchTab("claims");
-        b.querySelectorAll("[data-v7]").forEach(el=>el.onclick=()=>{const id=el.dataset.id,act=el.dataset.v7;if(act==="copy")copyCouponLink(d.id,id);if(act==="disable")disableCouponLink(d.id,id);if(act==="delete")deleteCouponLink(d.id,id);});
-      }
-      if(d.mode==="code"){$("v7CodesLink").onclick=()=>switchTab("codes");$("v7ExportLink").onclick=exportCodesV7;}
-    }
-    if(t==="claims"){
-      b.innerHTML='<div class="toolbar" style="margin-top:20px"><input id="claimSearch" placeholder="会员手机号/姓名" oninput="claimRowsV7()"><select id="claimSource" onchange="claimRowsV7()"><option value="">全部领取来源</option>'+ensureLinks(d).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("")+'</select></div><table><thead><tr><th>会员姓名</th><th>会员手机号</th><th>领取时间</th><th>领取来源</th><th>券状态</th></tr></thead><tbody id="claimRows"></tbody></table><div class="pager" id="claimCount"></div>';
-      window.claimRowsV7=showClaimRows;showClaimRows();
-    }
-    if(t==="codes"){
-      page=1;b.innerHTML='<div class="toolbar" style="margin-top:20px"><input id="codeSearch" placeholder="输入券码" oninput="page=1;codeRowsV7()"><select id="codeStatus" onchange="page=1;codeRowsV7()"><option value="">全部状态</option><option>未核销</option><option>已核销</option><option>已失效</option></select><button class="primary" id="v7ExportAll">导出有效券码</button></div><table><thead><tr><th>序号</th><th>券码</th><th>状态</th><th>核销时间</th><th>核销门店</th></tr></thead><tbody id="codeRows"></tbody></table><div class="pager" id="pager"></div>';
-      window.codeRowsV7=showCodeRows;$("v7ExportAll").onclick=exportCodesV7;showCodeRows();
-    }
-  };
-  window.claimRowsV7=showClaimRows;window.codeRowsV7=showCodeRows;
-  claim=function(){
-    const d=current,p=$("phone").value.trim(),today=new Date().toLocaleDateString("sv-SE");
-    const lid=activeChannel||ensureLinks(d).find(x=>x.isDefault)?.id||"general",link=activeLink(d,lid);
-    const per=d.perLimit==="unlimited"?Infinity:Math.max(1,+d.per||1),total=d.limit==="limited"?+d.total:Infinity;
-    if(!p||d.status!=="进行中"||!link||link.status!=="启用中"||today<(d.claimStart||"")||today>(d.claimEnd||"")||(d.claims||[]).filter(c=>c.phone===p).length>=per||(d.claims||[]).length>=total){alert("无法领取：请检查会员身份、领取时间、链接状态及数量限制");return;}
-    d.claims.push({phone:p,time:new Date().toLocaleString(),status:"未核销",channel:lid});persist();notify("领取成功");
-  };
-  openClaimLink=function(){
-    if(!location.hash.startsWith("#claim="))return;
-    const params=new URLSearchParams(location.hash.slice(1)),id=params.get("claim"),lid=params.get("channel")||params.get("link")||"";
-    const d=db.find(x=>x.id===id&&x.mode==="member");
-    if(!d){alert("未找到优惠券");return;}
-    const link=activeLink(d,lid)||ensureLinks(d).find(x=>x.isDefault);
-    if(d.status!=="进行中"||!link||link.status!=="启用中"){alert("该领券链接已停用或优惠券已结束");return;}
-    activeChannel=link.id;switchPortal("crm");current=d;go("claim");
-  };
-  window.addEventListener("hashchange",openClaimLink);
-})();
-</script></html>
+</script>
