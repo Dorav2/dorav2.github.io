@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPOS · 优惠券算价交互原型</title>
+<style>
+:root{--orange:#ed761c;--orange-dark:#d85f09;--orange-bg:#fff3e9;--ink:#27303c;--muted:#7c8793;--line:#e1e5e9;--bg:#f3f5f7;--panel:#fff;--dark:#242d3c;--green:#168361}
+*{box-sizing:border-box}body{margin:0;background:var(--dark);font:15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer;border:0;color:inherit;background:none}button:disabled{cursor:not-allowed}button:focus-visible,input:focus-visible{outline:2px solid #e77b2c;outline-offset:2px}
+.app{min-height:100dvh;display:flex;flex-direction:column;max-width:1760px;margin:auto}.top{height:68px;padding:0 25px;display:flex;align-items:center;color:#f4f6f9;gap:17px}.logo{display:grid;grid-template-columns:repeat(2,8px);gap:4px}.logo i{height:8px;border:1.5px solid #fff;border-radius:2px}.store{font-weight:550;letter-spacing:.15px;font-size:18px}.top .spacer{flex:1}.topnote{font-size:12px;color:#a9b4c5}.topbutton{border:1px solid #556171;border-radius:7px;padding:9px 14px;font-size:13px;color:#f2f4f6}.topbutton:hover{background:#3b4657}.workspace{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(350px,1fr);gap:12px;flex:1;padding:0 15px 15px;min-height:650px}.pane{background:var(--panel);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.left{height:calc(100dvh - 83px);min-height:650px}.right{height:calc(100dvh - 83px);min-height:650px}.leftbody{flex:1;overflow-y:auto;padding:23px 24px 20px}.tabs{display:flex;background:#f0f2f4;border-radius:8px;max-width:540px;margin:0 auto 25px;padding:4px;gap:4px}.tabs button{width:50%;font-size:16px;border-radius:6px;padding:12px 4px;color:#68717d;font-weight:600}.tabs button.active{background:white;color:var(--ink);box-shadow:0 1px 3px #17233717}.section{margin:0 0 23px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}.sectionhead h2{font-size:16px;margin:0;font-weight:600}.sectionhead span{color:var(--muted);font-size:12px}.sectionhead .linkbutton{color:var(--orange-dark);font-size:13px;font-weight:600}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.offer{position:relative;min-height:90px;border:1px solid #dce1e6;border-radius:9px;text-align:left;padding:13px 40px 13px 15px;display:flex;align-items:center;gap:13px;background:white;transition:background .13s,border-color .13s}.offer:hover:not(:disabled){border-color:var(--orange)}.offer.active{border:1.5px solid var(--orange);background:#fff8f2}.offer:disabled{background:#fafbfc;opacity:.54}.metric{min-width:64px;max-width:77px;flex-shrink:0;font-size:24px;line-height:1.15;font-weight:750;color:var(--orange-dark);letter-spacing:-.9px;text-align:center;border-right:1px dashed #e3e6e9;padding-right:11px}.metric.small{font-size:17px;letter-spacing:0}.offertext{min-width:0}.offername{font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.offerdetail{font-size:12px;margin-top:5px;color:var(--muted);line-height:1.4}.check{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:1.5px solid #c5ccd3;border-radius:50%;display:grid;place-items:center;color:white;font-size:13px;font-weight:bold}.offer.active .check{background:var(--orange);border-color:var(--orange)}.scan{display:flex;align-items:center;justify-content:space-between;border:1.2px dashed #ecb48c;color:#d36619;background:#fff9f5;border-radius:8px;padding:13px 16px;width:100%;font-weight:600;text-align:left}.scan .sub{font-weight:400;color:#9c755a;font-size:12px;margin-left:auto;margin-right:12px}.scan:hover{background:#fff0e3}.bars{display:inline-flex;align-items:center;gap:3px;margin-right:9px;vertical-align:middle}.bars i{height:17px;width:2px;background:currentColor}.bars i:nth-child(2n){width:3px}.empty{background:#f7f8fa;border:1px dashed #e0e3e7;border-radius:8px;padding:17px;text-align:center;color:#8a939d;font-size:13px}.bottomnav{height:57px;flex-shrink:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}.bottomnav button{font-size:16px;color:#75808c;position:relative;font-weight:600}.bottomnav button.active{color:var(--ink)}.bottomnav button.active:after{content:"";height:3px;width:63px;background:var(--orange);border-radius:3px;bottom:0;left:calc(50% - 31px);position:absolute}
+.orderhead{height:62px;background:#f8f9fa;border-bottom:1px solid #e9ecef;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0}.ordertype{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:#394657}.ordertype .mark{padding:8px 12px;border-radius:6px;background:#e8ebef;font-size:13px}.textbutton{font-size:13px;color:#6d7a8b;padding:8px}.textbutton.danger{color:#a74444}.textbutton:hover{background:#e8ebef;border-radius:6px}.memberbar{padding:17px 19px 14px;border-bottom:1px solid #eef0f2;min-height:65px;display:flex;justify-content:space-between;gap:8px;align-items:center}.memberbutton{border:1px solid #e1e6eb;background:#f8f9fb;color:#657282;border-radius:7px;padding:9px 12px;font-weight:600;display:flex;align-items:center;gap:7px}.memberbutton:hover{border-color:#c9d0d7}.avatar{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#fce8d8;color:#c96828;font-weight:700;font-size:13px}.memberidentity{display:flex;gap:9px;align-items:center;min-width:0}.membermeta{display:flex;flex-direction:column}.membername{font-weight:700}.membersub{font-size:12px;color:var(--muted);white-space:normal}.memberactions{display:flex;gap:4px}.memberactions button{font-size:12px;color:#756f6a;padding:6px;white-space:nowrap}.memberactions button:hover{color:var(--orange-dark)}
+.cart{flex:1;min-height:120px;overflow-y:auto;padding:0 20px}.cartrow{border-bottom:1px solid #eef0f2;padding:17px 0;display:grid;grid-template-columns:minmax(0,1fr) 95px 86px;align-items:start;gap:7px}.itemname{font-weight:650;font-size:16px;white-space:normal;word-break:break-word}.itemprice{font-size:12px;color:var(--muted);margin-top:4px}.itemtag{font-size:12px;color:#d46a1a;margin-top:5px;line-height:1.35}.qty{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.qty button{width:29px;height:29px;border:1px solid #d9dfe5;border-radius:50%;padding:0;background:#fff;font-size:20px;line-height:1;color:#5f6a75}.qty button:hover{background:#fff4eb;color:var(--orange-dark);border-color:var(--orange)}.qty span{min-width:20px;text-align:center}.rowamt{text-align:right;font-weight:650;font-size:16px;font-variant-numeric:tabular-nums}.cartempty{padding:65px 5px;text-align:center;color:#a0a8b2}.cartempty button{display:block;margin:15px auto;color:var(--orange-dark);font-weight:600}.settle{border-top:1px solid var(--line);padding:12px 19px 0;flex-shrink:0}.applied{min-height:29px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.tag{border:1px solid #f4d3ba;border-radius:5px;padding:6px 7px;display:inline-flex;align-items:center;gap:8px;color:#c3611c;background:#fff5ec;font-size:12px;line-height:1.25}.tag button{line-height:1;padding:1px 3px;font-size:16px;color:#c3611c}.tag.muted{background:#f2f4f6;border-color:#e3e6eb;color:#71808b}.settlerow{display:flex;align-items:center;justify-content:space-between;margin:10px 0;font-size:14px;color:#5e6b7a;font-variant-numeric:tabular-nums}.settlerow strong{color:var(--ink);font-weight:600}.settlerow.discount{color:var(--orange-dark)}.settlerow.discount strong{color:var(--orange-dark)}.feebutton{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;border-top:1px solid #edf0f2;padding:13px 0 13px;color:#607080;font-size:14px}.paybox{display:flex;flex-direction:column;text-align:center;width:100%;background:var(--orange);color:white;padding:13px 15px;min-height:68px;justify-content:center}.paybox:hover{background:var(--orange-dark)}.paybox .total{font-size:24px;font-weight:700;letter-spacing:.2px}.paybox small{color:#ffefe0;font-size:12px}.paybox:disabled{opacity:.6}
+.infobar{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;background:#fff5eb;border-radius:7px;font-size:12px;color:#a86535;margin-bottom:17px}.infobar.good{background:#eef7f4;color:#277a61}.infobar span:first-child{font-weight:bold}.menuhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px;gap:10px}.menuhead h2{font-size:20px;margin:0}.menugrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.food{min-height:122px;padding:17px 14px;text-align:left;border:1px solid #e0e4e8;border-radius:9px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;position:relative;background:#fafbfc}.food:hover{border-color:var(--orange);background:#fff7ee}.food .foodname{font-size:16px;font-weight:700}.food .foodprice{color:#d36619;font-size:19px;font-weight:650}.food .plus{position:absolute;bottom:12px;right:12px;width:27px;height:27px;border-radius:50%;background:#f5e1d2;color:#c96828;display:grid;place-items:center;font-size:20px}.manual{max-width:480px;margin:24px auto}.manual h2{text-align:center;font-size:18px;font-weight:550;margin:0 0 13px}.manualinput{display:flex;justify-content:center;align-items:center;border-bottom:1px solid #d5dbe1;margin:0 auto 22px;width:200px;gap:12px}.manualinput input{font-size:40px;font-weight:700;width:145px;border:0;text-align:center;padding:4px 0;color:var(--ink);background:white}.manualinput span{font-weight:650;font-size:22px}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.keys button{height:47px;border:1px solid #e3e6ea;border-radius:7px;font-size:21px;background:#fafbfc}.keys button:hover{background:#fff3e7}.manual-actions{display:flex;gap:10px;margin-top:16px}.primary{background:var(--orange);color:white;border-radius:7px;padding:13px 19px;font-weight:650}.primary:hover{background:var(--orange-dark)}.secondary{background:white;border:1px solid #dbe1e7;color:#526171;border-radius:7px;padding:12px 17px;font-weight:550}.secondary:hover{background:#f5f7f9}.manual-actions button{flex:1}
+.modalback{position:fixed;inset:0;background:#1b24346e;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(1px)}.modal{width:min(520px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:white;border-radius:15px;box-shadow:0 18px 70px #1622374d;padding:24px}.modal h2{font-size:21px;margin:0 0 15px}.modal p{color:#657281;margin:0 0 17px;line-height:1.65}.modalheader{display:flex;align-items:center;justify-content:space-between}.close{font-size:25px;color:#89939f;padding:3px 8px;line-height:1}.modalactions{display:flex;gap:10px;margin-top:20px}.modalactions>*{flex:1}.modal .summary{background:#f6f8fa;padding:13px;border-radius:8px;margin:12px 0}.summaryrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}.summaryrow span:first-child{color:#758392;font-size:13px}.summaryrow strong{text-align:right}.summaryrow+.summaryrow{border-top:1px solid #e8edf0}.scaninput{width:100%;font-family:ui-monospace,monospace;border:1.5px solid #dbe0e5;border-radius:7px;padding:14px;font-size:18px;text-transform:uppercase}.samples{margin-top:15px;display:flex;flex-wrap:wrap;gap:7px}.samples button{border:1px solid #e2e6eb;background:#f8f9fb;padding:7px 9px;border-radius:6px;font-size:12px}.samples button:hover{border-color:#efb288;background:#fff4e8}.fieldnote{color:#8b96a1;font-size:12px;margin-top:10px}.memberchoice{display:flex;align-items:center;gap:11px;border:1px solid #e1e5e9;border-radius:8px;padding:13px;text-align:left;width:100%;margin-top:9px}.memberchoice:hover{border-color:#ed9a5d;background:#fff8f2}.memberchoice .membermeta{flex:1}.choicemark{color:var(--orange);font-size:20px}.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:40;max-width:min(600px,95vw);background:#263241;color:white;padding:13px 20px;border-radius:9px;box-shadow:0 4px 18px #0003;font-size:14px;opacity:0;pointer-events:none;transition:.18s;text-align:center}.toast.show{opacity:1}.footnote{color:#9aa5b2;font-size:11px}
+@media(max-width:1100px){.workspace{grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr)}.leftbody{padding:18px 15px}.metric{min-width:48px;font-size:21px;padding-right:7px}.offer{padding-left:10px;gap:9px}.offername{font-size:14px}.cartrow{grid-template-columns:minmax(0,1fr) 92px 70px}.cart{padding:0 14px}.topnote{display:none}.menugrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.top{height:57px;padding:0 14px}.store{font-size:16px}.workspace{display:flex;flex-direction:column;padding:0 9px 9px;min-height:auto;gap:9px}.left,.right{height:auto;min-height:0}.leftbody{overflow:visible}.right{min-height:440px}.cart{min-height:150px}.cards{gap:8px}.offer{min-height:85px}.scan .sub{display:none}.modal{padding:19px}.topbutton{padding:7px 9px}.menugrid{grid-template-columns:repeat(2,1fr)}.memberbar{padding:13px 15px}.top .spacer{flex:1}.bottomnav{height:52px}.toast{bottom:26px}.pane{border-radius:11px}}
+@media(max-width:410px){.cards{grid-template-columns:1fr}.top .store{font-size:13px}.offer{min-height:65px}.section{margin-bottom:18px}.menuhead h2{font-size:18px}}
+
+.scenario-wrap{display:flex;align-items:center;gap:7px;color:#c4cbd6;font-size:12px}.scenario-wrap select{border:1px solid #556171;border-radius:7px;background:#303c4d;color:#fff;padding:8px 10px;font-size:13px;max-width:150px}.tabs.single button{width:100%}.code-entry{display:flex;align-items:center;gap:7px;color:var(--orange-dark);border:1px solid #f1d1b7;border-radius:7px;padding:8px 12px;font-size:14px;background:#fff9f5;white-space:nowrap;font-weight:600}.code-entry:hover{background:#fff0e4;border-color:var(--orange)}.codes-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:46px 14px;border:1px dashed #e1e5e9;border-radius:9px;color:var(--muted);font-size:13px;background:#fcfcfd}.codes-empty .symbol{font-size:34px;color:#bac3cb;line-height:1}.coupon-subtitle{font-size:12px;color:#85919b;margin:10px 0}.scaninput{text-transform:none;letter-spacing:1px}.scaninput::placeholder{letter-spacing:0;font:15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.examples{display:grid;grid-template-columns:1fr 1fr;gap:6px}.examples button{text-align:left;display:flex;flex-direction:column;gap:2px;padding:8px 9px}.example-code{font-family:ui-monospace,monospace;color:#556474;font-size:12px}.example-name{font-size:11px;color:#8893a0}@media(max-width:780px){.scenario-wrap span{display:none}.scenario-wrap select{max-width:126px;padding:7px}.top{gap:8px}.topbutton{font-size:11px}.codes-empty{padding:29px 12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><span class="logo" aria-label="GPOS"><i></i><i></i><i></i><i></i></span><span class="store">GPOS-Demo-Store</span><span class="spacer"></span><span class="topnote">算价演示 · 示例金额不含税费</span><label class="scenario-wrap"><span>演示门店</span><select id="scenario" aria-label="演示门店"><option value="all">完整营销活动</option><option value="code">仅券码券</option><option value="promo">仅促销活动</option><option value="none">无营销活动</option></select></label><button class="topbutton" id="reset">重置演示 ↻</button></header>
+<main class="workspace">
+<section class="pane left" aria-label="售卖菜单及优惠">
+<div class="leftbody" id="leftbody"></div>
+<nav class="bottomnav"><button id="nav-menu">POS菜单</button><button id="nav-offers">优惠折扣</button></nav>
+</section>
+<section class="pane right" aria-label="订单购物车">
+<div class="orderhead"><div class="ordertype"><span class="mark">堂食</span><span>订单</span></div><button class="textbutton danger" id="clear">清空商品</button></div>
+<div class="memberbar" id="memberbar"></div>
+<div class="cart" id="cart"></div>
+<div class="settle" id="settle"></div>
+<button class="paybox" id="checkout"></button>
+</section>
+</main></div>
+<div id="modalroot"></div><div role="status" class="toast" id="toast" aria-live="polite"></div>
+<script>
+"use strict";
+const products=[
+{id:"pork",name:"红烧肉—一人份",price:3500,note:"不辣 · 默认规格"},
+{id:"tea",name:"泰式奶茶",price:2500,note:"标准杯"},
+{id:"cake",name:"焦糖蛋糕",price:6000,note:"单份"},
+{id:"coffee",name:"冰拿铁",price:4500,note:"大杯"},
+{id:"donut",name:"原味甜甜圈",price:3000,note:"单个"},
+{id:"rice",name:"米饭",price:1500,note:"单份"}
+];
+const members=[{id:"vv",name:"会员 A",initial:"A",discount:10,tier:"Gold · 9 折"},{id:"andy",name:"会员 B",initial:"B",discount:0,tier:"普通会员 · 无等级折扣"}];
+const offers=[
+{id:"promo20",kind:"promo",name:"整单8折",metric:"8折",detail:"整单优惠 · 永久有效",type:"percent",percent:20},
+{id:"promo10",kind:"promo",name:"午餐9折",metric:"9折",detail:"满 ฿50 可用 · 全部商品",type:"percent",percent:10,min:5000},
+{id:"general10",kind:"coupon",mode:"general",name:"10元代金券",metric:"฿10",detail:"满 ฿30 可用",type:"cash",amount:1000,min:3000},
+{id:"generalCoffee",kind:"coupon",mode:"general",name:"咖啡8折券",metric:"8折",detail:"仅冰拿铁",type:"percent",percent:20,product:"coffee"},
+{id:"generalTea",kind:"coupon",mode:"general",name:"泰式奶茶兑换券",metric:"兑换",detail:"兑换 1 杯泰式奶茶",type:"gift",product:"tea",qty:1},
+{id:"member15",kind:"coupon",mode:"member",owner:"vv",name:"会员专享15元券",metric:"฿15",detail:"满 ฿50 可用",type:"cash",amount:1500,min:5000},
+{id:"memberCake",kind:"coupon",mode:"member",owner:"vv",name:"蛋糕8折券",metric:"8折",detail:"仅焦糖蛋糕",type:"percent",percent:20,product:"cake"},
+{id:"memberDonut",kind:"coupon",mode:"member",owner:"vv",name:"甜甜圈兑换券",metric:"兑换",detail:"兑换 1 个原味甜甜圈",type:"gift",product:"donut",qty:1},
+{id:"memberAndy",kind:"coupon",mode:"member",owner:"andy",name:"新会员10元券",metric:"฿10",detail:"满 ฿30 可用",type:"cash",amount:1000,min:3000},
+{id:"code20",kind:"coupon",mode:"code",code:"382719405638",name:"纸质20元代金券",metric:"฿20",type:"cash",amount:2000,min:3000,detail:"满 ฿30 可用"},
+{id:"codeCoffee",kind:"coupon",mode:"code",code:"382719405639",name:"纸质咖啡8折券",metric:"8折",type:"percent",percent:20,product:"coffee",detail:"仅冰拿铁"},
+{id:"codeDonut",kind:"coupon",mode:"code",code:"382719405640",name:"纸质甜甜圈兑换券",metric:"兑换",type:"gift",product:"donut",qty:1,detail:"兑换 1 个原味甜甜圈"},
+{id:"expired",kind:"coupon",mode:"code",code:"382719405641",name:"已过期的代金券",type:"cash",amount:1000,status:"expired"},
+{id:"used",kind:"coupon",mode:"code",code:"382719405642",name:"已核销的代金券",type:"cash",amount:1000,status:"used"}
+];
+let state={cart:{pork:1},member:null,selected:null,manual:0,view:"offers",tab:"benefits",scenario:"all"};
+let timer,activeDialog=null;
+const $=id=>document.getElementById(id);
+function money(c){return "฿ "+(c/100).toFixed(2)}
+function getOffer(id){return offers.find(o=>o.id===id)}
+function getMember(){return members.find(m=>m.id===state.member)}
+// Scenario control models merchant-level activity availability, not current cart eligibility.
+function configured(o){
+ if(!o)return false;
+ if(state.scenario==="none")return false;
+ if(state.scenario==="code")return o.mode==="code";
+ if(state.scenario==="promo")return o.kind==="promo";
+ return true;
+}
+function promoList(){return offers.filter(o=>configured(o)&&o.kind==="promo"&&!o.status)}
+function generalList(){return offers.filter(o=>configured(o)&&o.mode==="general"&&!o.status)}
+function memberList(){return offers.filter(o=>configured(o)&&o.mode==="member"&&o.owner===state.member&&!o.status)}
+function hasCodeActivity(){return offers.some(o=>configured(o)&&o.mode==="code"&&!o.status)}
+function hasBenefits(){return !!(promoList().length||generalList().length||memberList().length||hasCodeActivity())}
+function chooseScenario(s){
+ state={cart:{pork:1},member:null,selected:null,manual:0,view:"offers",tab:"benefits",scenario:s};
+ closeModal();render();notify("已切换演示门店");
+}
+function rows(){return products.filter(p=>(state.cart[p.id]||0)>0).map(p=>({...p,qty:state.cart[p.id],total:p.price*state.cart[p.id]}))}
+function subtotal(){return rows().reduce((s,p)=>s+p.total,0)}
+function validate(o){
+ if(!o)return "未找到优惠券，请核对券码。";
+ if(!configured(o))return "当前门店没有该优惠活动。";
+ if(o.status==="expired")return "该优惠券已过期。";
+ if(o.status==="used")return "该优惠券已核销，无法再次使用。";
+ if(o.mode==="member"&&o.owner!==state.member)return "该优惠券不属于当前会员账户。";
+ if(!subtotal())return "购物车为空，请先添加商品。";
+ if(o.product&&(state.cart[o.product]||0)<(o.qty||1))return "当前订单中没有符合此优惠券使用条件的商品或兑换数量不足，请添加商品后重新使用。";
+ if(o.min&&subtotal()<o.min)return "订单金额未达到 "+money(o.min)+" 的使用门槛。";
+ return "";
+}
+function effective(){
+ const o=getOffer(state.selected);
+ if(o)return o;
+ const m=getMember();
+ return m&&m.discount&&subtotal()?{id:"tier",kind:"tier",name:"会员等级折扣",metric:(100-m.discount)/10+"折",percent:m.discount,type:"percent"}:null
+}
+// All arithmetic is in integer cents. Split evenly according to the example eligible lines.
+// This is only a prototype, not the production allocation / tax algorithm.
+function allocate(amount,eligible){
+ const total=eligible.reduce((s,r)=>s+r.weight,0);
+ if(!total||!amount)return {};
+ const out={};const rank=eligible.map(r=>{const exact=amount*r.weight/total;out[r.id]=Math.floor(exact);return {id:r.id,frac:exact-Math.floor(exact)}});
+ let rem=amount-Object.values(out).reduce((s,v)=>s+v,0);rank.sort((a,b)=>b.frac-a.frac);
+ for(let i=0;i<rem;i++)out[rank[i%rank.length].id]++;
+ return out;
+}
+function price(){
+ const rs=rows(),sub=subtotal(),o=effective();let off=0,split={};
+ if(o){
+  const elig=rs.filter(r=>!o.product||r.id===o.product).map(r=>({id:r.id,weight:r.total}));
+  const base=elig.reduce((s,r)=>s+r.weight,0);
+  if(o.type==="cash")off=Math.min(o.amount,base);
+  else if(o.type==="percent")off=Math.round(base*o.percent/100);
+  else if(o.type==="gift"){const p=rs.find(p=>p.id===o.product);off=p?Math.min(o.qty,p.qty)*p.price:0}
+  split=allocate(off,elig);
+ }
+ const after=sub-off;const manual=Math.round(after*state.manual/100);
+ const final=after-manual;
+ const manualSplit=allocate(manual,rs.map(r=>({id:r.id,weight:r.total-(split[r.id]||0)})));
+ return {rows:rs,sub,o,off,manual,final,split,manualSplit,totalOff:off+manual}
+}
+function notify(text){let e=$("toast");e.textContent=text;e.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>e.classList.remove("show"),3700)}
+function reset(){state={cart:{pork:1},member:null,selected:null,manual:0,view:"offers",tab:"benefits",scenario:"all"};closeModal();render();notify("演示已重置")}
+function revalidate(){
+ const o=getOffer(state.selected); if(!o)return;
+ const reason=validate(o);
+ if(reason){state.selected=null;notify(o.name+" 已移除："+reason)}
+}
+function setMember(id){state.member=id;revalidate();closeModal();render()}
+function changeQty(id,n){const sum=(state.cart[id]||0)+n;if(sum<=0)delete state.cart[id];else state.cart[id]=Math.min(sum,99);revalidate();if(!subtotal()){state.manual=0}render()}
+function showModal(html,onMount){
+ activeDialog=true;$("modalroot").innerHTML='<div class="modalback"><section class="modal" role="dialog" aria-modal="true">'+html+'</section></div>';
+ const modal=$("modalroot");modal.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);
+ if(onMount)onMount(modal);
+ const first=modal.querySelector("input, .primary, button");if(first)first.focus()
+}
+function closeModal(){$("modalroot").innerHTML="";activeDialog=null}
+function info(title,body,cb){
+ showModal('<div class="modalheader"><h2>'+title+'</h2><button data-close class="close" aria-label="关闭">×</button></div><p>'+body+'</p><div class="modalactions"><button class="primary" id="info-ok">知道了</button></div>',()=>{$("info-ok").onclick=()=>{closeModal();if(cb)cb()}})
+}
+function clearOrder(){showModal('<div class="modalheader"><h2>清空商品？</h2><button data-close class="close">×</button></div><p>清空购物车，同时移除当前优惠。会员身份保留。</p><div class="modalactions"><button data-close class="secondary">取消</button><button class="primary" id="clear-confirm">确认清空</button></div>',()=>{$("clear-confirm").onclick=()=>{state.cart={};state.selected=null;state.manual=0;closeModal();render()}})}
+function memberDialog(){
+ showModal('<div class="modalheader"><h2>选择会员</h2><button data-close class="close">×</button></div>'+members.map(m=>'<button class="memberchoice" data-member-id="'+m.id+'"><span class="avatar">'+m.initial+'</span><span class="membermeta"><span class="membername">'+m.name+'</span><span class="membersub">'+m.tier+'</span></span>'+(state.member===m.id?'<span class="choicemark">✓</span>':"")+'</button>').join("")+(state.member?'<div class="modalactions"><button class="secondary" id="member-remove">移除会员</button></div>':""),
+ m=>{m.querySelectorAll("[data-member-id]").forEach(b=>b.onclick=()=>setMember(b.dataset.memberId));if($("member-remove"))$("member-remove").onclick=()=>setMember(null)})
+}
+function memberbar(){
+ const m=getMember();
+ $("memberbar").innerHTML=m?'<div class="memberidentity"><span class="avatar">'+m.initial+'</span><div class="membermeta"><span class="membername">'+m.name+'</span><span class="membersub">'+m.tier+(state.selected&&m.discount?" · 本单等级折扣未生效":"")+'</span></div></div><div class="memberactions"><button id="editmember">更换</button><button id="removemember">移除 ×</button></div>':'<button class="memberbutton" id="addmember"><span>＋</span> 添加会员</button>';
+ if(m){$("editmember").onclick=memberDialog;$("removemember").onclick=()=>setMember(null)}else $("addmember").onclick=memberDialog
+}
+function commit(id){
+ const o=getOffer(id);const reason=validate(o);
+ if(reason){info("优惠不可用",reason);return}
+ state.selected=id;closeModal();render();notify(o.name+" 已应用")
+}
+function applyOffer(id,source){
+ const o=getOffer(id),reason=validate(o);
+ if(reason){info("优惠券不可用",reason);return}
+ if(o.id===state.selected){source==="scan"?info("该券已使用","该券已应用于当前订单，不会重复抵扣。"):removeOffer();return}
+ if(state.manual&&o.kind==="coupon"){
+  info("组合待验证","本原型暂不模拟优惠券与手动整单折扣的未确认组合。请先移除手动折扣再体验用券。此提示仅为演示限制，不代表正式产品互斥规则。");return
+ }
+ const cur=effective();
+ if(state.selected&&source!=="scan"){notify("请先移除当前促销或优惠券。");return}
+ if(cur&&cur.id!==o.id){
+  const msg=cur.kind==="tier"?"使用此优惠将取消本单会员等级折扣，会员身份将保留。":"当前订单已使用其他优惠，确认后将替换为新优惠。";
+  showModal('<div class="modalheader"><h2>替换当前优惠？</h2><button data-close class="close">×</button></div><p>'+msg+'</p><div class="summary"><div class="summaryrow"><span>当前优惠</span><strong>'+cur.name+'</strong></div><div class="summaryrow"><span>新优惠</span><strong>'+o.name+'</strong></div></div><div class="modalactions"><button data-close class="secondary">取消</button><button id="replace-confirm" class="primary">确认替换</button></div>',()=>{$("replace-confirm").onclick=()=>commit(o.id)});return;
+ }
+ commit(o.id)
+}
+function removeOffer(){state.selected=null;render();notify(effective()?"已移除优惠，恢复会员等级折扣":"已移除优惠")}
+function scanDialog(){
+ if(state.view!=="offers"||state.tab!=="benefits"||!hasCodeActivity())return;
+ showModal('<div class="modalheader"><h2>添加券码</h2><button data-close class="close">×</button></div><p>在此窗口扫描纸质券的二维码或条形码，或手动输入12位数字券码。</p><input autocomplete="off" aria-label="12位数字券码" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" class="scaninput" id="scan-code" placeholder="输入12位数字券码"><div class="fieldnote">演示券码（点击填入）</div><div class="samples examples">'+offers.filter(o=>o.mode==="code"&&configured(o)).map(o=>'<button data-fill="'+o.code+'"><span class="example-code">'+o.code+'</span><span class="example-name">'+(o.type==="cash"?(o.status==="expired"?"已过期":o.status==="used"?"已核销":"代金券"):o.type==="percent"?"咖啡折扣券":"商品兑换券")+'</span></button>').join("")+'</div><div class="modalactions"><button data-close class="secondary">取消</button><button class="primary" id="scan-confirm">确认</button></div>',m=>{
+ m.querySelectorAll("[data-fill]").forEach(b=>b.onclick=()=>{$("scan-code").value=b.dataset.fill;$("scan-code").focus()});
+ const input=$("scan-code");
+ input.oninput=()=>{input.value=input.value.replace(/[^0-9]/g,"").slice(0,12)};
+ const submit=()=>{const code=input.value.trim();if(!/^\d{12}$/.test(code)){notify("请输入完整的12位数字券码。");input.focus();return}const o=offers.find(o=>o.mode==="code"&&o.code===code);if(!o){info("优惠券不可用","未找到优惠券，请检查券码后重试。",scanDialog);return}applyOffer(o.id,"scan")};
+ $("scan-confirm").onclick=submit;input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault?.();submit()}};input.focus();
+ })
+}
+function offerCard(o){
+ let unavailable=validate(o);
+ const active=state.selected===o.id;
+ const locked=!!state.selected&&!active;
+ const disabled=!active&&(locked||!!unavailable);
+ return '<button class="offer'+(active?" active":"")+'" data-offer="'+o.id+'" '+(disabled?"disabled":"")+'><span class="metric'+(o.metric==="兑换"?" small":"")+'">'+o.metric+'</span><span class="offertext"><span class="offername">'+o.name+'</span><span class="offerdetail" style="display:block">'+(locked?"请先移除当前优惠":unavailable?unavailable.replace("当前订单中没有符合此优惠券使用条件的商品或兑换数量不足，请添加商品后重新使用。","购物车无适用商品或数量不足").replace("订单金额未达到 ","未达 ").replace(" 的使用门槛。"," 门槛"):o.detail)+'</span></span><span class="check">'+(active?"✓":"")+'</span></button>'
+}
+function benefitsBody(){
+ const m=getMember(),promos=promoList(),generals=generalList(),mems=memberList(),code=hasCodeActivity();
+ const note=state.selected?'<div class="infobar"><span>ℹ</span><span>营销优惠仅可使用一种。切换其他促销或券时，请先移除当前优惠；添加券码时可确认替换。</span></div>':(m&&m.discount?'<div class="infobar good"><span>✓</span><span>会员等级折扣已生效。仍可选择促销或优惠券，确认后替换当前等级折扣。</span></div>':"");
+ const promoPart=promos.length?'<div class="section"><div class="sectionhead"><h2>优惠</h2></div><div class="cards">'+promos.map(offerCard).join("")+'</div></div>':"";
+ const generalPart=generals.length?(mems.length?'<div class="coupon-subtitle">通用券</div>':"")+'<div class="cards">'+generals.map(offerCard).join("")+'</div>':"";
+ const memberPart=mems.length?'<div class="coupon-subtitle">会员券 · '+m.name+'</div><div class="cards">'+mems.map(offerCard).join("")+'</div>':"";
+ const emptyPart=code&&!generals.length&&!mems.length?'<div class="codes-empty"><div class="symbol">🎟</div><div>暂无可直接选择的优惠券</div><div>可通过添加券码使用优惠券</div></div>':"";
+ const couponPart=generals.length||mems.length||code?'<div class="section"><div class="sectionhead"><h2>优惠券</h2>'+(code?'<button class="code-entry" id="scan"><span class="bars"><i></i><i></i><i></i><i></i></span>＋ 添加券码</button>':"")+'</div>'+generalPart+memberPart+emptyPart+'</div>':"";
+ return note+promoPart+couponPart;
+}
+function manualBody(){
+ return '<div class="manual"><h2>请输入手动整单折扣</h2><div class="manualinput"><input type="number" id="manualInput" min="0" max="100" step="1" inputmode="decimal" value="'+state.manual+'" aria-label="手动折扣百分比"><span>%</span></div><div class="keys">'+["1","2","3","4","5","6","7","8","9","0","00","⌫"].map(n=>'<button data-key="'+n+'">'+n+'</button>').join("")+'</div><div class="manual-actions"><button class="secondary" id="manual-clear">清除</button><button class="primary" id="manual-apply">确认折扣</button></div></div><div class="infobar"><span>ℹ</span><span>本演示仅模拟已验证的促销/会员等级折扣与手动整单折扣叠加。券与手动折扣、让价的关系待实测，不在此原型中预设。</span></div>'
+}
+function menuBody(){
+ return '<div class="menuhead"><h2>POS菜单</h2><span class="fieldnote">点击商品加入订单</span></div><div class="menugrid">'+products.map(p=>'<button class="food" data-product="'+p.id+'"><span><span class="foodname">'+p.name+'</span><br><span class="fieldnote">'+p.note+'</span></span><span class="foodprice">'+money(p.price)+'</span><span class="plus">+</span></button>').join("")+'</div>'
+}
+function left(){
+ $("nav-menu").classList.toggle("active",state.view==="menu");$("nav-offers").classList.toggle("active",state.view==="offers");
+ if(state.view==="menu"){
+  $("leftbody").innerHTML=menuBody();document.querySelectorAll("[data-product]").forEach(b=>b.onclick=()=>changeQty(b.dataset.product,1));return
+ }
+ const benefitVisible=hasBenefits();if(!benefitVisible)state.tab="manual";
+ $("leftbody").innerHTML='<div class="tabs'+(benefitVisible?"":" single")+'"><button id="tab-manual" class="'+(state.tab==="manual"?"active":"")+'">整单折扣/让价</button>'+(benefitVisible?'<button id="tab-benefits" class="'+(state.tab==="benefits"?"active":"")+'">优惠折扣</button>':"")+'</div>'+(state.tab==="manual"?manualBody():benefitsBody());
+ $("tab-manual").onclick=()=>{state.tab="manual";left()};if(benefitVisible)$("tab-benefits").onclick=()=>{state.tab="benefits";left()};
+ if(state.tab==="benefits"){document.querySelectorAll("[data-offer]").forEach(b=>b.onclick=()=>applyOffer(b.dataset.offer,"manual"));if(hasCodeActivity())$("scan").onclick=scanDialog}
+ else {
+ const input=$("manualInput");document.querySelectorAll("[data-key]").forEach(b=>b.onclick=()=>{let key=b.dataset.key,v=input.value;v=key==="⌫"?v.slice(0,-1):(v==="0"?"":v)+key;input.value=v||"0"});
+ $("manual-clear").onclick=()=>{state.manual=0;render();notify("已移除手动整单折扣")};
+ $("manual-apply").onclick=()=>{
+  let n=Number(input.value);if(!Number.isFinite(n)||n<0||n>100){info("折扣无效","请输入 0–100% 的折扣。");return}
+  if(n&&getOffer(state.selected)?.kind==="coupon"){info("组合待验证","优惠券与手动整单折扣的计算关系尚未确认。本原型不演示这一组合，不代表正式产品规则。");return}
+  if(!subtotal()){info("购物车为空","请先添加商品。");return}
+  state.manual=n;render();notify(n?"手动整单折扣已应用":"已移除手动整单折扣")
+ }
+ }
+}
+function cart(){
+ const p=price();
+ $("cart").innerHTML=p.rows.length?p.rows.map(r=>{let dis=p.split[r.id]||0,md=p.manualSplit[r.id]||0;return '<div class="cartrow"><div><div class="itemname">'+r.name+'</div><div class="itemprice">'+money(r.price)+'/份 · '+r.note+'</div>'+(dis?'<div class="itemtag">'+p.o.name+' -'+money(dis)+'</div>':"")+(md?'<div class="itemtag">手动折扣 -'+money(md)+'</div>':"")+'</div><div class="qty"><button data-minus="'+r.id+'" aria-label="减少'+r.name+'">−</button><span>'+r.qty+'</span><button data-plus="'+r.id+'" aria-label="增加'+r.name+'">+</button></div><div class="rowamt">'+money(r.total-dis-md)+'</div></div>'}).join(""):'<div class="cartempty">暂无商品<button id="go-menu">前往 POS菜单添加商品</button></div>';
+ document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.minus,-1));document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.plus,1));if($("go-menu"))$("go-menu").onclick=()=>{state.view="menu";render()}
+}
+function details(){
+ let p=price();showModal('<div class="modalheader"><h2>费用明细</h2><button data-close class="close">×</button></div><div class="summary"><div class="summaryrow"><span>商品原价</span><strong>'+money(p.sub)+'</strong></div>'+(p.o?'<div class="summaryrow"><span>'+p.o.name+'</span><strong>− '+money(p.off)+'</strong></div>':"")+(p.manual?'<div class="summaryrow"><span>手动整单折扣</span><strong>− '+money(p.manual)+'</strong></div>':"")+'<div class="summaryrow"><span>税费 / 服务费（演示）</span><strong>฿ 0.00</strong></div><div class="summaryrow"><span>应付</span><strong>'+money(p.final)+'</strong></div></div><div class="fieldnote">示例金额仅用于说明优惠切换与重算；生产税费、服务费、优惠分摊和舍入沿用存量规则。</div><div class="modalactions"><button data-close class="primary">完成</button></div>')
+}
+function settle(){
+ const p=price();
+ let tags=p.o?'<span class="tag'+(p.o.kind==="tier"?" muted":"")+'">'+p.o.name+(p.o.kind!=="tier"?'<button id="remove-offer" aria-label="移除当前营销优惠">×</button>':"")+'</span>':"";
+ if(state.manual)tags+='<span class="tag">-'+state.manual+'% <button id="remove-manual" aria-label="移除手动折扣">×</button></span>';
+ $("settle").innerHTML='<div class="applied">'+(tags||'<span class="footnote">未使用优惠</span>')+'</div><div class="settlerow"><span>商品小计</span><strong>'+money(p.sub)+'</strong></div><div class="settlerow discount"><span>优惠金额</span><strong>− '+money(p.totalOff)+'</strong></div><button class="feebutton" id="details"><span>费用明细</span><span>฿ 0.00　›</span></button>';
+ if($("remove-offer"))$("remove-offer").onclick=removeOffer;
+ if($("remove-manual"))$("remove-manual").onclick=()=>{state.manual=0;render()};
+ $("details").onclick=details;
+ $("checkout").innerHTML='<span class="total">共 '+money(p.final)+'</span><small>已优惠 '+money(p.totalOff)+' · 查看算价明细</small>';$("checkout").disabled=!p.sub;
+}
+function render(){$("scenario").value=state.scenario;memberbar();left();cart();settle()}
+$("nav-menu").onclick=()=>{state.view="menu";render()};$("nav-offers").onclick=()=>{state.view="offers";state.tab="benefits";render()};$("reset").onclick=reset;$("scenario").onchange=e=>chooseScenario(e.target.value);$("clear").onclick=clearOrder;$("checkout").onclick=details;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activeDialog)closeModal()});
+render();
+</script>
+</body>
+</html>
