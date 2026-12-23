@@ -400,7 +400,7 @@ switchTab=function(t){
     a.href=url;a.download="Coupon_Codes_"+d.id+".xlsx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
     notify("已导出 XLSX：Coupon Info 与 Coupon Codes 两个工作表");
   };
-  document.addEventListener("click",function(e){const a=e.target.closest("#v7ExportLink,#v7ExportAll,[data-export-codes]");if(a){e.preventDefault();e.stopPropagation();window.exportCodes();}},true);
+  /* Legacy export click delegation removed; V10 handles all export controls. */
 })();
 </script>
 </html>
