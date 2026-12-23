@@ -38,4 +38,39 @@ window.deleteCouponLink=function(id,lid){var d=db.find(x=>x.id===id),x=links(d).
 var priorSwitch=switchTab;switchTab=function(t){if(t!=="detail"){priorSwitch(t);return;}tab="detail";var d=current,b=$("detailBody");if(!d||!b)return;document.querySelectorAll(".modal .tabs a").forEach(x=>x.classList.toggle("active",x.textContent==="基础信息"));var html="<div class=detailsection>基础信息</div><div class=detailgrid><div><b>优惠券名称</b><span>"+esc(d.couponName)+"</span></div><div><b>优惠券模式</b><span>"+modes[d.mode]+"</span></div><div><b>状态</b><span>"+d.status+"</span></div><div><b>优惠内容</b><span>"+esc(value(d))+"</span></div></div>";if(d.mode==="member"){var a=links(d),def=a.filter(x=>x.isDefault),custom=a.filter(x=>!x.isDefault).sort((x,y)=>new Date(y.created)-new Date(x.created));html+="<div class=detailsection>领取设置</div><div class=detailgrid><div><b>发放总量</b><span>"+(d.limit==="limited"?d.total:"不限")+"</span></div><div><b>每人限领数量</b><span>"+(d.per||1)+" 张</span></div><div><b>累计领取数量</b><span>"+(d.claims||[]).length+"</span></div></div><div class=detailsection style=display:flex;justify-content:space-between>领券链接管理 <a onclick=createCouponLink(\\'"+d.id+"\\')>＋ 创建链接</a></div><table><thead><tr><th>链接名称</th><th>链接地址</th><th>状态</th><th>领取数量</th><th>创建时间</th><th>操作</th></tr></thead><tbody>";def.concat(custom).filter(x=>x.status!=="已删除").forEach(x=>{html+="<tr><td>"+esc(x.name)+"</td><td style=max-width:160px;overflow:hidden;text-overflow:ellipsis>"+esc(x.url)+"</td><td>"+x.status+"</td><td>"+x.claims+"</td><td>"+esc(x.created||"—")+"</td><td>"+(x.status==="启用中"?"<a onclick=copyCouponLink(\\'"+d.id+"\\',\\'"+x.id+"\\')>复制链接</a>　<a onclick=disableCouponLink(\\'"+d.id+"\\',\\'"+x.id+"\\')>停用</a>":x.status==="已停用"&&!x.isDefault?"<a onclick=deleteCouponLink(\\'"+d.id+"\\',\\'"+x.id+"\\')>删除</a>":"—")+"</td></tr>";});html+="</tbody></table>";}if(d.mode==="code")html+="<div class=detailsection>券码管理 <a onclick=exportCodes()>导出券码</a></div>";b.innerHTML=html;};
 window.exportCodes=function(){var d=current,a=(d.codes||[]).filter(c=>c.status==="未核销");var rows=[["Coupon Info","Value"],["Coupon Name",d.couponName],["Coupon Type",d.type],["Discount Value",value(d)],["Minimum Spend",d.minimum||""],["Valid From",d.start||""],["Valid Until",d.end||""],[],["Coupon Codes","QR Code Data","Code 128 Data"]].concat(a.map(c=>[c.code,c.code,c.code]));var csv="\\ufeff"+rows.map(r=>r.map(x=>"\\\""+String(x??"").replace(/\\\"/g,"\\\"\\\"")+"\\\"").join(",")).join("\\r\\n");var url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),el=document.createElement("a");el.href=url;el.download="Coupon_Codes_"+d.id+".csv";el.click();URL.revokeObjectURL(url);notify("演示CSV已导出；正式XLSX图片嵌入需后端支持");};
 })();
+</script><script>
+/* V6.1: bind link actions without changing the existing visual system. */
+(function(){
+window.createCouponLink=function(id){
+ var d=db.find(x=>x.id===id),a=links(d).filter(x=>!x.isDefault&&x.status!=="已删除");
+ if(!d||d.status!=="进行中")return alert("仅进行中的优惠券可以创建链接");
+ if(a.length>=10)return alert("每张优惠券最多创建10条自定义链接");
+ document.getElementById("customOverlay")?.remove();
+ var el=document.createElement("div");el.id="customOverlay";
+ el.innerHTML="<div class=customDialog><h3>创建领券链接</h3><label>链接名称 *</label><input id=customName maxlength=50 placeholder=请输入链接名称><p class=hint>URL由系统自动生成，创建后不可修改。</p><p id=customError style=color:#d33></p><div style=text-align:right><button id=cancelCouponLink>取消</button> <button class=primary id=saveCouponLinkBtn>保存</button></div></div>";
+ document.body.appendChild(el);$("customName").focus();
+ $("cancelCouponLink").onclick=function(){el.remove()};
+ $("saveCouponLinkBtn").onclick=function(){saveCouponLink(id)};
+};
+var previousSwitch=switchTab;
+switchTab=function(t){
+ if(t!=="detail"){previousSwitch(t);return;}
+ tab="detail";var d=current,b=$("detailBody");if(!d||!b)return;
+ document.querySelectorAll(".modal .tabs a").forEach(x=>x.classList.toggle("active",x.textContent==="基础信息"));
+ var html="<div class=detailsection>基础信息</div><div class=detailgrid><div><b>优惠券名称</b><span>"+esc(d.couponName)+"</span></div><div><b>优惠券模式</b><span>"+modes[d.mode]+"</span></div><div><b>状态</b><span>"+d.status+"</span></div><div><b>优惠内容</b><span>"+esc(value(d))+"</span></div></div>";
+ if(d.mode==="member"){
+  var a=links(d),def=a.filter(x=>x.isDefault),custom=a.filter(x=>!x.isDefault&&x.status!=="已删除").sort((x,y)=>new Date(y.created)-new Date(x.created));
+  html+="<div class=detailsection>领取设置</div><div class=detailgrid><div><b>发放总量</b><span>"+(d.limit==="limited"?d.total:"不限")+"</span></div><div><b>每人限领数量</b><span>"+(d.per||1)+" 张</span></div><div><b>累计领取数量</b><span>"+(d.claims||[]).length+"</span></div></div><div class=detailsection id=linkHeading>领券链接管理 <a id=createLinkBtn>＋ 创建链接</a></div><table><thead><tr><th>链接名称</th><th>链接地址</th><th>状态</th><th>领取数量</th><th>创建时间</th><th>操作</th></tr></thead><tbody>";
+  def.concat(custom).forEach(x=>{html+="<tr><td>"+esc(x.name)+"</td><td style=max-width:160px;overflow:hidden;text-overflow:ellipsis>"+esc(x.url)+"</td><td>"+x.status+"</td><td>"+(x.claims||0)+"</td><td>"+esc(x.created||"—")+"</td><td>"+(x.status==="启用中"?"<button data-act=copy data-lid="+x.id+">复制链接</button> <button data-act=disable data-lid="+x.id+">停用</button>":x.status==="已停用"&&!x.isDefault?"<button data-act=delete data-lid="+x.id+">删除</button>":"—")+"</td></tr>";});
+  html+="</tbody></table><p class=hint>默认链接置顶；自定义链接按创建时间倒序。已停用链接仍占用10条数量上限。</p>";
+ }
+ if(d.mode==="code")html+="<div class=detailsection>券码管理 <a id=exportCodeBtn>导出券码</a></div>";
+ b.innerHTML=html;
+ if(d.mode==="member"){
+  $("createLinkBtn").onclick=function(){createCouponLink(d.id)};
+  b.querySelectorAll("button[data-act]").forEach(btn=>btn.onclick=function(){var lid=btn.dataset.lid,act=btn.dataset.act;if(act==="copy")copyCouponLink(d.id,lid);if(act==="disable")disableCouponLink(d.id,lid);if(act==="delete")deleteCouponLink(d.id,lid)});
+ }
+ if(d.mode==="code")$("exportCodeBtn").onclick=exportCodes;
+};
+})();
 </script></html>
