@@ -53,6 +53,34 @@ input::placeholder,.placeholder{color:#a3a7ad}.selectbtn .chev{color:#a4a8ae;fon
 
 .scenario-select{background:#303b46;color:#fff;padding:7px 10px;border:1px solid #ffffff35;border-radius:5px;font-size:12px;max-width:174px}.scenario-select option{color:#222;background:#fff}.control-panel{background:#fff;border:1px solid var(--line);border-radius:7px;margin-bottom:16px;padding:20px 22px}.control-panel h2{font-size:15px;margin:0 0 16px}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.control-group{border:1px solid var(--line);border-radius:7px;padding:15px}.control-group h3{font-size:13px;margin:0 0 7px;color:#394553}.control-row{min-height:43px;border-bottom:1px solid #eef0f2;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.control-row:last-child{border-bottom:0}.ctrl-right{display:flex;align-items:center;gap:10px;white-space:nowrap}.ctrl-state{font-size:12px;color:var(--orange)}.ctrl-note{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0 0}.control-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:18px}.control-row .toggle:disabled{opacity:1;cursor:not-allowed}.control-row.focus-item{background:#fff8f3;padding:0 8px;margin:0 -8px;border-radius:4px}.status-pill{border-radius:4px;padding:4px 9px;background:#e8f6ed;color:#257a49;font-size:12px;white-space:nowrap}.status-pill.pending{background:#fff4df;color:#b27816}.status-pill.grey{background:#f1f2f4;color:#68727e}.task-step{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:12px 0}.control-table th,.control-table td{padding:12px}.control-rule-name{max-width:340px}.control-group .muted,.inactive-control{color:#9aa3ad}.member-list-filters{margin:14px 0;display:flex;gap:10px}.member-list-filters input{max-width:250px}.sample-balance{font-size:13px;color:var(--muted)}.demo-bar{flex-wrap:wrap}.demo-brand{flex-shrink:0}.demo-right{flex-shrink:0}.demo-panel-note{font-size:12px;color:#76808b;margin:12px 0}.mini-button{border:1px solid #e1e4e9;background:#fff;padding:7px 11px;border-radius:4px;color:#344054}.rule-switch-line{display:flex;gap:8px;align-items:center}.control-group.other-scope{background:#fbfcfd}.control-group.other-scope .control-row{color:#89919a}.ctrl-off{color:#9aa3ad}.control-row .toggle{flex-shrink:0}.control-row .toggle.on:disabled{background:var(--orange)}@media(max-width:900px){.control-grid{grid-template-columns:1fr}.demo-bar{height:auto;min-height:54px;padding:8px 12px;gap:9px}.scenario-select{max-width:150px}.control-panel{padding:14px}.ctrl-right{gap:7px}}
 .points-mode-row{display:grid;grid-template-columns:16px minmax(50px,.7fr) minmax(105px,1.4fr) minmax(80px,1fr);gap:9px;align-items:center}.points-mode-head{padding:11px 3px;background:#f6f7f9;color:#737980;font-size:12px}.points-mode{justify-self:start;white-space:nowrap;border-radius:4px;padding:3px 7px;line-height:1.4;font-size:12px}.points-mode.shared{background:#e9f5ed;color:#287851}.points-mode.independent{background:#f0f1f3;color:#666d76}.points-mode.merging{background:#fff3df;color:#a86915}
+
+.modal.assoc-picker{width:min(790px,95vw);max-height:calc(100vh - 28px);display:flex;flex-direction:column}
+.assoc-picker .modal-title{padding:21px 26px}
+.assoc-picker .modal-title h3{font-size:17px}
+.assoc-picker .modal-content{padding:0;min-height:0;overflow:hidden}
+.assoc-picker .modal-footer{padding:13px 26px}
+.assoc-layout{display:grid;grid-template-columns:1fr 1fr;height:min(550px,calc(100vh - 168px));min-height:170px}
+.assoc-left,.assoc-right{padding:23px 26px;overflow:auto;min-width:0}
+.assoc-left{border-right:1px solid #e3e4e6}
+.assoc-search{display:flex;gap:9px;align-items:center;background:#f5f5f5;border-radius:6px;padding:0 13px;margin-bottom:12px;color:#92969a}
+.assoc-search input{width:100%;border:0;background:transparent;box-shadow:none;padding:0;height:40px;min-width:0}
+.assoc-root,.assoc-shop{display:flex;align-items:center;gap:9px;min-height:34px;font-size:13px;color:#41454a}
+.assoc-root input,.assoc-shop input{width:15px;height:15px;accent-color:var(--orange);margin:0;flex:none}
+.assoc-root label,.assoc-shop label{display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0}
+.assoc-shop{padding-left:40px;justify-content:space-between;gap:5px}
+.assoc-shop .points-mode{font-size:11px;padding:2px 5px;flex:none}
+.assoc-shop input:disabled+span{color:#92969a}
+.assoc-expand,.assoc-clear,.assoc-chip button{background:transparent;border:0;color:#93989d;padding:0;cursor:pointer}
+.assoc-expand{width:14px;flex:none;font-size:12px;color:#64686d}
+.assoc-selected-head{display:flex;align-items:center;justify-content:space-between;margin:8px 0 17px;color:#292c30;font-weight:600;font-size:14px}
+.assoc-clear{display:flex;align-items:center;justify-content:center;width:24px;height:24px}
+.assoc-clear:disabled{opacity:.38;cursor:default}
+.assoc-chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px}
+.assoc-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #e0e1e4;border-radius:4px;padding:7px 9px;color:#2e3135;font-size:13px}
+.assoc-chip button{border-radius:50%;background:#90959a;color:white;font-size:11px;width:15px;height:15px;line-height:15px}
+.assoc-chip.fixed{color:#73777c;background:#f7f7f8}
+.assoc-empty{padding:20px 0;text-align:center;color:#a0a3a8;font-size:12px;width:100%}
+@media(max-width:580px){.assoc-left,.assoc-right{padding:14px 12px}.assoc-shop{padding-left:20px;flex-wrap:wrap}.assoc-shop .points-mode{margin-left:25px}.assoc-layout{height:min(500px,calc(100vh - 168px))}}
 </style>
 </head>
 <body>
@@ -253,11 +281,27 @@ function confirmMerge(kind,ss,action){if(!membershipReady()){toast(membershipHin
 function storesLabel(s){return stores[s]}
 function mergeStores(ss,done){let vals=users.filter(u=>u.shop!==singleStore).map(u=>[u.id,ss.reduce((a,s)=>a+bal(u.id,s),0)]);ss.forEach(s=>pendingStores.add(s));let run=mergeRun;render();toast("积分合并中");setTimeout(()=>{if(run!==mergeRun)return;vals.forEach(([id,v])=>{if(v>0)addLedger(id,"SYS","积分合并",v,"","系统")});ss.forEach(s=>pendingStores.delete(s));done();render();toast("积分合并成功，已加入连锁共享账户")},1400)}
 function saveControl(){if(groupDraft&&!membershipReady()){toast(membershipHint(),true);return}let g=groupBy(groupEditId),name=$("#ruleName").value.trim();if(!name){toast("请输入管控规则名称",true);return}if(g?.state==="merging")return;if(!g){g={id:"g"+(Date.now()),name,state:"off",locked:false};groups.push(g);groupEditId=g.id}let join=storesOf(g.id).filter(s=>!shared(s));if(groupDraft&&g.state==="off"){g.name=name;if(!join.length){g.state="on";g.locked=false;page="control";render();toast("规则已开启，暂无待合并门店");return}g.state="merging";g.locked=true;page="control";mergeStores(join,()=>{g.state="on"});return}if(!groupDraft&&!g.locked)g.state="off";g.name=name;page="control";render();toast("管控规则已保存")}
+let assocTarget=null,assocDraft=new Set(),assocSearch="",assocExpanded=true;
+function assocVisible(){let q=assocSearch.trim().toLowerCase();return chainStores.filter(s=>!q||('[门店] '+stores[s]).toLowerCase().includes(q)||'连锁总部'.includes(q))}
+function assocFixed(s){return storeGroup[s]===assocTarget}
+function assocChecked(s){return assocFixed(s)||assocDraft.has(s)}
+function assocRender(){
+ let visible=assocVisible(),all=visible.length>0&&visible.every(assocChecked),some=visible.some(assocChecked),mutable=visible.filter(s=>!assocFixed(s)),expanded=assocExpanded||!!assocSearch.trim();
+ let list=expanded?visible.map(s=>'<div class="assoc-shop"><label><input type="checkbox" id="as-'+s+'" '+(assocChecked(s)?'checked ':'')+(assocFixed(s)?'disabled ':'')+'onchange="assocToggleShop(&quot;'+s+'&quot;,this.checked)"><span>[门店] '+esc(stores[s])+'</span></label>'+pointsModeBadge(s)+'</div>').join(""):'';
+ $("#assocTree").innerHTML=visible.length?'<div class="assoc-root"><button type="button" class="assoc-expand" aria-label="'+(expanded?'收起':'展开')+'" onclick="assocExpanded=!assocExpanded;assocRender()">'+(expanded?'▾':'▸')+'</button><label><input type="checkbox" id="assocRootCheck" '+(all?'checked ':'')+(!mutable.length?'disabled ':'')+'onchange="assocToggleAll(this.checked)"><span>[总部] 连锁总部</span></label></div>'+list:'<div class="assoc-empty">未找到匹配门店</div>';
+ if(visible.length)$("#assocRootCheck").indeterminate=some&&!all;
+ let picked=chainStores.filter(assocChecked);
+ $("#assocSelected").innerHTML=picked.length?picked.map(s=>'<span class="assoc-chip '+(assocFixed(s)?'fixed':'')+'" '+(assocFixed(s)?'title="已关联当前规则"':'')+'>[门店] '+esc(stores[s])+(assocFixed(s)?'':'<button type="button" aria-label="移除'+esc(stores[s])+'" onclick="assocToggleShop(&quot;'+s+'&quot;,false)">×</button>')+'</span>').join(""):'<div class="assoc-empty">暂无选择</div>';
+ $("#assocClear").disabled=!assocDraft.size;
+}
+function assocToggleShop(s,checked){if(assocFixed(s))return;if(checked)assocDraft.add(s);else assocDraft.delete(s);assocRender()}
+function assocToggleAll(checked){assocVisible().filter(s=>!assocFixed(s)).forEach(s=>checked?assocDraft.add(s):assocDraft.delete(s));assocRender()}
+function assocClear(){assocDraft.clear();assocRender()}
 function associateStores(id,selected=[]){
  let g=groupBy(id);if(g.state==="merging"||pendingStores.size){toast("合并期间不可变更关联门店",true);return}
- let rows=chainStores.map(s=>{let current=storeGroup[s]===id;return '<label class="picker-row points-mode-row"><input type="checkbox" id="as-'+s+'" '+(current?'checked disabled':selected.includes(s)?'checked':'')+'><span>'+stores[s]+'</span><span>'+esc(getGroup(s)?.name||"未关联")+'</span>'+pointsModeBadge(s)+'</label>'}).join("");
- modal("关联门店",'<div><div class="points-mode-row points-mode-head"><span></span><span>门店名称</span><span>当前管控规则</span><span>积分模式</span></div>'+rows+'</div>',"确认",()=>{
-  let picked=chainStores.filter(s=>storeGroup[s]!==id&&$("#as-"+s).checked);if(!picked.length){closeModal();return}
+ assocTarget=id;assocDraft=new Set(selected.filter(s=>storeGroup[s]!==id));assocSearch="";assocExpanded=true;
+ modal("请选择门店",'<div class="assoc-layout"><section class="assoc-left"><label class="assoc-search"><span aria-hidden="true">⌕</span><input id="assocSearch" aria-label="搜索门店" placeholder="请输入" oninput="assocSearch=this.value;assocRender()"></label><div id="assocTree"></div></section><section class="assoc-right"><div class="assoc-selected-head"><span>已选择</span><button type="button" id="assocClear" class="assoc-clear" aria-label="清空新选择门店" title="清空新选择门店" onclick="assocClear()"><svg width="16" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button></div><div id="assocSelected" class="assoc-chips"></div></section></div>',"确认",()=>{
+  let picked=chainStores.filter(s=>storeGroup[s]!==id&&assocDraft.has(s));if(!picked.length){closeModal();return}
   if(!validateAssociation(id,picked))return;
   let join=picked.filter(s=>!shared(s)&&g.state==="on"),existing=picked.filter(s=>storeGroup[s]);
   let warning=notice("一个门店只能关联一个管控规则。保存后将替换原管控规则关联。"+(join.length?"<br>关联后，门店的会员积分将合并至连锁积分账户，合并开始后不可拆分。":""),true);
@@ -271,7 +315,8 @@ function associateStores(id,selected=[]){
   // Cancel returns to the picker with the current selection, without saving.
   $("#modalRoot .modal-footer .btn").onclick=()=>associateStores(id,picked);
   $("#modalRoot .modal-title .x").onclick=()=>associateStores(id,picked);
- })
+ });
+ $("#modalRoot .modal").classList.add("assoc-picker");assocRender();
 }
 function validateAssociation(id,picked){
  let target=groupBy(id);if(target.state==="merging"||pendingStores.size){toast("合并期间不可变更关联门店",true);return false}
