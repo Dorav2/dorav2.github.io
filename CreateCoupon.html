@@ -208,7 +208,29 @@ switchTab=function(t){
       codeRowsHtml+='<tr><td style="mso-number-format:\\@">'+escHtml(code)+'</td><td>'+(qr?'<img width="100" height="100" src="'+qr+'">':"QR: "+code)+'</td><td>'+(bar?bar:"CODE128: "+code)+'</td></tr>';
     }
     const info=[["Coupon Name",d.couponName],["Coupon Type",d.type],["Coupon Mode","Unique Code"],["Discount Value",value(d)],["Minimum Spend",d.minimum||""],["Applicable Products",(d.items||[]).join(", ")],["Applicable Stores",d.storeScope||""],["Valid From",d.start||""],["Valid Until",d.end||""],["Usage Instructions",d.description||""]];
-    const html='<!doctype html><html><head><meta charset="utf-8"><title>Coupon Codes</title></head><body><table border="1"><tr><th colspan="2">Coupon Info</th></tr>'+info.map(r=>'<tr><td>'+escHtml(r[0])+'</td><td>'+escHtml(r[1])+'</td></tr>').join("")+'</table><br><table border="1"><tr><th>Coupon Code</th><th>QR Code</th><th>Code 128 Barcode</th></tr>'+codeRowsHtml+'</table></body></html>';
+    const html='<!doctype html><html><head><meta charset="utf-8"><title>Coupon Codes</title></head><body><table border="1"><tr><th colspan="2">Coupon Info</th></tr>'+info.map(r=>'<tr><td>'+escHtml(r[0])+'</td><td>'+escHtml(r[1])+'</td></tr>').join("")+'</table><br><table border="1"><tr><th>Coupon Code</th><th>QR Code</th><th>Code 128 Barcode</th></tr>'+codeRowsHtml+'</table></body><script>
+/* V8: printable coupon-code export. Replaces the legacy six-column export. */
+(function(){
+  function h(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function loadScript(src,test){return new Promise(resolve=>{if(test()){resolve(true);return;}const old=[...document.scripts].find(x=>x.src===src);if(old){old.addEventListener("load",()=>resolve(test()),{once:true});old.addEventListener("error",()=>resolve(false),{once:true});return;}const s=document.createElement("script");s.src=src;s.onload=()=>resolve(test());s.onerror=()=>resolve(false);document.head.appendChild(s);});}
+  async function qrData(code){if(!window.QRCode)return "";const el=document.createElement("div");try{new QRCode(el,{text:code,width:120,height:120,correctLevel:QRCode.CorrectLevel.M});await new Promise(r=>setTimeout(r,100));const img=el.querySelector("img"),canvas=el.querySelector("canvas");if(img&&img.src&&img.src.startsWith("data:"))return img.src;return canvas?canvas.toDataURL("image/png"):"";}catch(e){return "";}}
+  function barcodeData(code){if(!window.JsBarcode)return "";try{const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");JsBarcode(svg,code,{format:"CODE128",displayValue:false,height:48,width:1.5,margin:2});return "data:image/svg+xml;base64,"+btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(svg))));}catch(e){return "";}}
+  window.exportCodes=async function(){
+    const d=current;if(!d)return;
+    await Promise.all([loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",()=>!!window.QRCode),loadScript("https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js",()=>!!window.JsBarcode)]);
+    const codes=(d.codes||[]).filter(c=>c.status!=="已删除");if(!codes.length){notify("暂无可导出的券码");return;}
+    const type=d.type||"优惠券",discount=value(d),validity=d.valid==="forever"?"永久有效":((d.start||"不限")+" 至 "+(d.end||"不限")),applicable=d.products==="partial"?(d.items||[]).join("、"):"全部商品",threshold=d.threshold==="amount"?(d.minimum+" ฿"):"无门槛";
+    const rules=[["优惠券ID",d.id],["优惠券名称",d.couponName],["优惠券类型",type],["优惠内容",discount],["使用门槛",threshold],["适用商品",applicable],["有效期",validity],["可用周期",d.cycle==="weekly"?"每周 "+(d.weekdays||[]).join("、"):d.cycle==="monthly"?"每月 "+(d.monthdays||[]).join("、"):"每天"],["可用时间段",d.time==="custom"?(d.from+" 至 "+d.to):"全天"],["使用说明",d.description||"—"]];
+    const info='<table class="info"><tr><th colspan="2">优惠券信息</th></tr>'+rules.map(x=>'<tr><th>'+h(x[0])+'</th><td>'+h(x[1])+'</td></tr>').join("")+'</table>';
+    let rows="";
+    for(const c of codes){const code=String(c.code).padStart(12,"0"),qr=await qrData(code),bar=barcodeData(code),status=c.status==="已核销"?"已核销":(d.status==="已结束"?"已失效":c.status||"未核销");rows+='<tr><td style="mso-number-format:\\@">'+h(code)+'</td><td>'+(qr?'<img src="'+qr+'" width="100" height="100">':'二维码内容：'+h(code))+'</td><td>'+(bar?'<img src="'+bar+'" height="52">':'Code 128：'+h(code))+'</td><td>'+h(status)+'</td><td>'+h(c.time||"")+'</td><td>'+h(c.store||"")+'</td></tr>';}
+    const table='<table class="codes"><tr><th>券码</th><th>二维码</th><th>Code 128条形码</th><th>状态</th><th>核销时间</th><th>核销门店</th></tr>'+rows+'</table>';
+    const html='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px}table{border-collapse:collapse;margin:0 0 22px}th,td{border:1px solid #999;padding:7px;text-align:left;vertical-align:middle}.info th{background:#f2f2f2;width:150px}.codes th{background:#f2f2f2;white-space:nowrap}.codes td{text-align:center}.codes td:first-child{text-align:left;mso-number-format:"\\\\@"}</style></head><body>'+info+table+'</body></html>';
+    const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="优惠券_"+d.id+"_券码及印制信息.xls";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);notify("已导出优惠券信息及券码印制表");
+  };
+  document.addEventListener("click",function(e){const a=e.target.closest("#v7ExportLink,#v7ExportAll,[data-export-codes]");if(a){e.preventDefault();e.stopPropagation();window.exportCodes();}},true);
+})();
+</script></html>';
     const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
     a.href=url;a.download="Coupon_Codes_"+d.id+".xls";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
     notify("券码工作簿已导出；可用 Excel 打开");
