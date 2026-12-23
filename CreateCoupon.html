@@ -228,7 +228,6 @@ switchTab=function(t){
     const html='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px}table{border-collapse:collapse;margin:0 0 22px}th,td{border:1px solid #999;padding:7px;text-align:left;vertical-align:middle}.info th{background:#f2f2f2;width:150px}.codes th{background:#f2f2f2;white-space:nowrap}.codes td{text-align:center}.codes td:first-child{text-align:left;mso-number-format:"\\\\@"}</style></head><body>'+info+table+'</body></html>';
     const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="优惠券_"+d.id+"_券码及印制信息.xls";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);notify("已导出优惠券信息及券码印制表");
   };
-  document.addEventListener("click",function(e){const a=e.target.closest("#v7ExportLink,#v7ExportAll,[data-export-codes]");if(a){e.preventDefault();e.stopPropagation();window.exportCodes();}},true);
 })();
 </script></html>';
     const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -285,8 +284,7 @@ switchTab=function(t){
   };
   window.addEventListener("hashchange",openClaimLink);
 })();
-</script></html>
-<script>
+</script><script>
 /* V9: export a real XLSX workbook with two separate worksheets and embedded code images. */
 (function(){
   function h(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -368,3 +366,5 @@ switchTab=function(t){
   document.addEventListener("click",function(e){const a=e.target.closest("#v7ExportLink,#v7ExportAll,[data-export-codes]");if(a){e.preventDefault();e.stopPropagation();window.exportCodes();}},true);
 })();
 </script>
+</html>
+
