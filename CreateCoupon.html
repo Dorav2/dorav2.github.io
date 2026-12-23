@@ -204,8 +204,8 @@ switchTab=function(t){
     const rows=(d.claims||[]).filter(c=>(String(c.phone||"").includes(q)||String(c.memberName||"").includes(q))&&(!linkFilter||(c.channel||"")===linkFilter));
     $("claimRows").innerHTML=rows.map(c=>{
       const l=ensureLinks(d).find(x=>x.id===(c.channel||"")) ;
-      return '<tr><td>'+esc(c.memberName||c.phone||"—")+'</td><td>'+esc(c.phone||"—")+'</td><td>'+esc(c.time||"—")+'</td><td>'+esc(l?.name||c.channelName||"默认领券链接")+'</td><td>'+esc(c.status||"未核销")+'</td></tr>';
-    }).join("")||'<tr><td colspan="5" class="muted">暂无领取记录</td></tr>';
+      const expiry=c.validUntil||(d.valid==="forever"?"永久有效":d.valid==="custom"?(d.end||"—"):"—");return '<tr><td>'+esc(c.memberName||c.phone||"—")+'</td><td>'+esc(c.phone||"—")+'</td><td>'+esc(c.time||"—")+'</td><td>'+esc(expiry)+'</td><td>'+esc(l?.name||c.channelName||"默认领券链接")+'</td><td>'+esc(c.status||"未核销")+'</td></tr>';
+    }).join("")||'<tr><td colspan="6" class="muted">暂无领取记录</td></tr>';
     $("claimCount").textContent="共 "+rows.length+" 条记录";
   }
   function codeStateV7(d,c){
@@ -260,7 +260,7 @@ switchTab=function(t){
       if(d.mode==="code"){$("v7CodesLink").onclick=()=>switchTab("codes");$("v7ExportLink").onclick=exportCodesV7;}
     }
     if(t==="claims"){
-      b.innerHTML='<div class="toolbar" style="margin-top:20px"><input id="claimSearch" placeholder="会员手机号/姓名" oninput="claimRowsV7()"><select id="claimSource" onchange="claimRowsV7()"><option value="">全部领取来源</option>'+ensureLinks(d).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("")+'</select></div><table><thead><tr><th>会员姓名</th><th>会员手机号</th><th>领取时间</th><th>领取来源</th><th>券状态</th></tr></thead><tbody id="claimRows"></tbody></table><div class="pager" id="claimCount"></div>';
+      b.innerHTML='<div class="toolbar" style="margin-top:20px"><input id="claimSearch" placeholder="会员手机号/姓名" oninput="claimRowsV7()"><select id="claimSource" onchange="claimRowsV7()"><option value="">全部领取来源</option>'+ensureLinks(d).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("")+'</select></div><table><thead><tr><th>会员姓名</th><th>会员手机号</th><th>领取时间</th><th>有效期至</th><th>领取来源</th><th>券状态</th></tr></thead><tbody id="claimRows"></tbody></table><div class="pager" id="claimCount"></div>';
       window.claimRowsV7=showClaimRows;showClaimRows();
     }
     if(t==="codes"){
