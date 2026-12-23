@@ -225,7 +225,44 @@ switchTab=function(t){
     let rows="";
     for(const c of codes){const code=String(c.code).padStart(12,"0"),qr=await qrData(code),bar=barcodeData(code),status=c.status==="已核销"?"已核销":(d.status==="已结束"?"已失效":c.status||"未核销");rows+='<tr><td style="mso-number-format:\\@">'+h(code)+'</td><td>'+(qr?'<img src="'+qr+'" width="100" height="100">':'二维码内容：'+h(code))+'</td><td>'+(bar?'<img src="'+bar+'" height="52">':'Code 128：'+h(code))+'</td><td>'+h(status)+'</td><td>'+h(c.time||"")+'</td><td>'+h(c.store||"")+'</td></tr>';}
     const table='<table class="codes"><tr><th>券码</th><th>二维码</th><th>Code 128条形码</th><th>状态</th><th>核销时间</th><th>核销门店</th></tr>'+rows+'</table>';
-    const html='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px}table{border-collapse:collapse;margin:0 0 22px}th,td{border:1px solid #999;padding:7px;text-align:left;vertical-align:middle}.info th{background:#f2f2f2;width:150px}.codes th{background:#f2f2f2;white-space:nowrap}.codes td{text-align:center}.codes td:first-child{text-align:left;mso-number-format:"\\\\@"}</style></head><body>'+info+table+'</body></html>';
+    const html='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:12px}table{border-collapse:collapse;margin:0 0 22px}th,td{border:1px solid #999;padding:7px;text-align:left;vertical-align:middle}.info th{background:#f2f2f2;width:150px}.codes th{background:#f2f2f2;white-space:nowrap}.codes td{text-align:center}.codes td:first-child{text-align:left;mso-number-format:"\\\\@"}</style></head><body>'+info+table+'</body><script>
+/* V10: route every legacy export control to the real two-sheet XLSX exporter. */
+(function(){
+  function load(src,test){return new Promise(resolve=>{if(test())return resolve(true);const s=document.createElement("script");s.src=src;s.onload=()=>resolve(test());s.onerror=()=>resolve(false);document.head.appendChild(s);});}
+  function qr(code){return new Promise(resolve=>{if(!window.QRCode)return resolve(null);const el=document.createElement("div");try{new QRCode(el,{text:code,width:180,height:180});setTimeout(()=>{const c=el.querySelector("canvas");resolve(c?c.toDataURL("image/png"):null);},100);}catch(e){resolve(null);}});}
+  function bar(code){return new Promise(resolve=>{if(!window.JsBarcode)return resolve(null);try{const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");JsBarcode(svg,code,{format:"CODE128",displayValue:true,fontSize:12,height:48,width:2,margin:4});const xml=new XMLSerializer().serializeToString(svg),url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml"})),img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.width*2;c.height=img.height*2;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL("image/png"));};img.onerror=()=>{URL.revokeObjectURL(url);resolve(null);};img.src=url;}catch(e){resolve(null);}});}
+  function border(cell){cell.border={top:{style:"thin"},bottom:{style:"thin"},left:{style:"thin"},right:{style:"thin"}};}
+  window.exportCouponCodesXlsxV10=async function(){
+    const d=current;if(!d)return;
+    const ok=await load("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js",()=>!!window.ExcelJS);
+    if(!ok){alert("Excel 导出组件加载失败，请检查网络后重试。");return;}
+    await Promise.all([load("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",()=>!!window.QRCode),load("https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js",()=>!!window.JsBarcode)]);
+    const codes=(d.codes||[]).filter(c=>c.status!=="已删除");if(!codes.length){notify("暂无可导出的券码");return;}
+    const wb=new ExcelJS.Workbook();wb.creator="GPOS";wb.created=new Date();
+    const info=wb.addWorksheet("Coupon Info");info.columns=[{width:28},{width:44}];
+    info.mergeCells("A1:B1");info.getCell("A1").value="Coupon Info";info.getCell("A1").font={bold:true,size:14};info.getCell("A1").alignment={horizontal:"center"};info.getRow(1).height=28;
+    const rows=[["Coupon ID",d.id],["Coupon Name",d.couponName],["Coupon Type",d.type||"Coupon"],["Coupon Mode","Unique Code"],["Discount Value",value(d)],["Minimum Spend",d.threshold==="amount"?(d.minimum+" ฿"):"No minimum"],["Applicable Products",d.products==="partial"?(d.items||[]).join(", "):"All products"],["Applicable Stores",d.storeScope||"All stores"],["Valid From",d.valid==="forever"?"—":(d.start||"")],["Valid Until",d.valid==="forever"?"Forever":(d.end||"")],["Available Days",d.cycle==="weekly"?"Weekly: "+(d.weekdays||[]).join(", "):d.cycle==="monthly"?"Monthly: "+(d.monthdays||[]).join(", "):"Every day"],["Available Time",d.time==="custom"?(d.from+" - "+d.to):"All day"],["Usage Instructions",d.description||"—"]];
+    rows.forEach((r,i)=>{const row=info.getRow(i+2);row.getCell(1).value=r[0];row.getCell(2).value=r[1]??"";row.height=23;row.getCell(1).font={bold:true};row.getCell(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFF2F2F2"}};row.eachCell(border);row.getCell(2).alignment={vertical:"middle",wrapText:true};});
+    const ws=wb.addWorksheet("Coupon Codes");ws.columns=[{width:22},{width:22},{width:36},{width:16},{width:24},{width:24}];
+    ["Coupon Code","QR Code","Code 128 Barcode","Status","Redemption Time","Redemption Store"].forEach((v,i)=>{const c=ws.getRow(1).getCell(i+1);c.value=v;c.font={bold:true,color:{argb:"FFFFFFFF"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF555555"}};c.alignment={horizontal:"center",vertical:"middle"};border(c);});ws.getRow(1).height=28;
+    for(let i=0;i<codes.length;i++){const c=codes[i],code=String(c.code).padStart(12,"0"),rn=i+2,row=ws.getRow(rn);row.getCell(1).value=code;row.getCell(1).numFmt="@";row.getCell(4).value=c.status==="已核销"?"Redeemed":(d.status==="已结束"?"Expired":(c.status||"Unused"));row.getCell(5).value=c.time||"";row.getCell(6).value=c.store||"";row.height=108;row.eachCell(cell=>{cell.alignment={vertical:"middle",horizontal:"center",wrapText:true};border(cell);});
+      const q=await qr(code);if(q){const id=wb.addImage({base64:q,extension:"png"});ws.addImage(id,{tl:{col:1.18,row:rn-1+0.05},ext:{width:90,height:90}});}
+      const b=await bar(code);if(b){const id=wb.addImage({base64:b,extension:"png"});ws.addImage(id,{tl:{col:2.08,row:rn-1+0.24},ext:{width:195,height:56}});}
+    }
+    ws.views=[{state:"frozen",ySplit:1}];ws.autoFilter={from:"A1",to:"F"+(codes.length+1)};
+    const buf=await wb.xlsx.writeBuffer(),url=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})),a=document.createElement("a");a.href=url;a.download="Coupon_Codes_"+d.id+".xlsx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);notify("已导出 XLSX：Coupon Info 与 Coupon Codes 两个工作表");
+  };
+  window.exportCodes=window.exportCouponCodesXlsxV10;
+  document.addEventListener("click",function(e){
+    const el=e.target.closest("a,button");
+    if(!el)return;
+    const label=(el.innerText||el.textContent||"").trim();
+    if(/导出券码|导出全部券码|导出有效券码|导出筛选结果|export codes/i.test(label)){
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();window.exportCouponCodesXlsxV10();
+    }
+  },true);
+})();
+</script></html>';
     const blob=new Blob(["\ufeff",html],{type:"application/vnd.ms-excel;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="优惠券_"+d.id+"_券码及印制信息.xls";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);notify("已导出优惠券信息及券码印制表");
   };
 })();
