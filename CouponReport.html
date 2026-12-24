@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>优惠券报表 · GPOS / CRM · V6</title>
+<title>会员优惠券报表 · CRM · 统计周期预览</title>
 <style>
 :root{--accent:#d96826;--accent-soft:#fff3e9;--ink:#252b33;--muted:#78818e;--line:#e4e8ed;--bg:#f4f6f8;--white:#fff;--radius:8px}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:14px;color:var(--ink);background:var(--bg)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.4}button{border:1px solid #dce1e7;color:#424a54;background:white;border-radius:6px;height:34px;padding:0 14px;white-space:nowrap}button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.primary{background:var(--accent);border-color:var(--accent);color:white!important}.primary:hover{filter:brightness(.96)}header{height:58px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 24px;position:sticky;top:0;z-index:5}.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.4px;font-size:19px}.logo-mark{width:31px;height:31px;background:var(--accent);color:#fff;display:grid;place-items:center;border-radius:7px;font-weight:800;font-size:18px}.portal-switch{background:#f2f4f6;border-radius:7px;padding:3px;display:flex;gap:2px}.portal-switch button{height:29px;padding:0 17px;border:0;background:transparent;color:#687280;font-weight:600}.portal-switch button.active{background:white;color:var(--accent);box-shadow:0 1px 4px #23324712}.head-right{margin-left:auto;display:flex;gap:12px;align-items:center}.head-right label{font-size:12px;color:var(--muted)}.head-right select{height:34px;border:1px solid var(--line);border-radius:6px;padding:0 28px 0 10px;background:white;color:var(--ink)}.avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#eceff2;color:#64717f;font-weight:600}.shell{display:flex;min-height:calc(100vh - 58px)}aside{width:205px;flex:0 0 205px;background:#fff;border-right:1px solid var(--line);padding:26px 14px}.nav-group{display:flex;justify-content:space-between;align-items:center;padding:0 10px 14px;color:#687281;font-size:13px;font-weight:600}.nav-item{display:flex;gap:10px;align-items:center;background:var(--accent-soft);color:var(--accent);padding:12px 12px;border-radius:6px;font-weight:650}.nav-item svg{flex-shrink:0}.workspace{min-width:0;flex:1;padding:27px 30px 44px;max-width:1800px}.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:13px}.pagehead{display:flex;justify-content:space-between;gap:12px;align-items:end;margin-bottom:23px}h1{margin:0;font-size:24px;letter-spacing:-.3px;font-weight:700}.subtext{font-size:13px;color:var(--muted);margin-top:7px}.scope-tag{background:#edf2f5;padding:6px 9px;border-radius:5px;font-size:12px;color:#68717e;white-space:nowrap}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 8px #192b4304}.filters{padding:20px 20px 18px;margin-bottom:17px}.filter-grid{display:grid;grid-template-columns:minmax(260px,1.6fr) minmax(174px,1fr) minmax(160px,1fr) minmax(130px,.75fr);gap:16px 14px;align-items:start}.field{min-width:0}.field label.title{display:block;font-weight:600;font-size:12px;color:#4b5562;margin-bottom:8px}.control{width:100%;height:37px;border:1px solid #dce1e7;background:#fff;color:var(--ink);border-radius:5px;padding:0 10px;min-width:0}.control:disabled{background:#f5f6f7;color:#7b828c}.daterow,.timerow{display:flex;align-items:center;gap:6px}.daterow input,.timerow input{flex:1;min-width:0}.daterow span,.timerow span{color:#9ba4af}.time-control{position:relative}.timerow{margin-top:6px}.filter-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.multi{position:relative}.multi-button{height:37px;width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 10px;text-align:left;overflow:hidden}.multi-button span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.popover{position:absolute;top:41px;left:0;min-width:205px;width:100%;background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 8px 32px #1420331a;padding:8px;z-index:9}.popover label{display:flex;align-items:center;gap:8px;padding:9px;border-radius:4px;cursor:pointer}.popover label:hover{background:#f4f6f8}.popover input{accent-color:var(--accent)}[hidden]{display:none!important}.hint{font-size:12px;color:#7e8994;margin-top:7px;line-height:1.5}.toolbar{padding:18px 20px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}.toolbar-left{display:flex;align-items:center;gap:10px}.toolbar h2{font-size:16px;font-weight:700;margin:0}.toolbar .count{color:#7d8792;font-size:12px}.toolbar-right{display:flex;gap:8px;align-items:center}.export{display:flex;align-items:center;gap:7px}.info-button{height:28px;padding:0 9px;font-size:12px;color:#788391;border-color:#e8ebef}.tablewrap{overflow:auto;min-height:243px}table{width:100%;border-collapse:collapse;table-layout:auto;white-space:nowrap;text-align:left}thead{background:#f6f8fa;color:#616d7a;font-size:12px}th{font-weight:650;padding:14px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:20px}td{height:52px;border-bottom:1px solid #edf0f3;padding:10px 16px;font-size:13px;font-variant-numeric:tabular-nums}tbody tr:hover{background:#fcfcfd}td.name{font-weight:550;max-width:235px;white-space:normal;line-height:1.45}td.name small{display:block;color:#929ba5;font-weight:400;font-size:11px;margin-top:4px}td.num,th.num{text-align:right}th button.sort{background:none;border:none;padding:0;height:auto;color:inherit;font-weight:inherit;display:inline-flex;align-items:center;gap:5px;font-size:inherit}.sort-indicator{font-size:11px;color:#a4aab2}.sort-active{color:var(--accent)}.mode-pill{display:inline-block;padding:3px 8px;background:#f0f3f6;color:#697587;border-radius:4px;font-size:12px}.mode-pill.code{background:#fff0e3;color:#bb642e}.neg{color:#c24b45}tfoot{background:#f5f6f8;font-weight:700}tfoot td{border-bottom:0;border-top:1px solid #dde3e9;height:48px}.detail-link{height:auto;padding:0;border:0;background:none;color:var(--accent);font-size:13px}.pagefoot{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 20px;color:#788391;font-size:12px}.pagination{display:flex;gap:6px;align-items:center}.pagination button{min-width:30px;height:30px;padding:0 9px}.pagination .active{background:var(--accent-soft);color:var(--accent);border-color:#efccae}.page-select{height:30px;border:1px solid var(--line);border-radius:5px;background:white;padding:0 5px;color:#697380}.empty{text-align:center!important;color:#8d97a1;padding:55px 15px}.note{font-size:12px;color:#7e8994;line-height:1.65;margin:13px 2px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#262d36;color:#fff;padding:12px 19px;border-radius:7px;box-shadow:0 5px 24px #0002;z-index:20;font-size:13px}.overlay{position:fixed;inset:0;background:#1f273564;z-index:12;display:flex;justify-content:flex-end}.drawer{width:560px;max-width:100%;height:100%;background:#fff;box-shadow:-8px 0 28px #0002;overflow:auto}.drawer-head{padding:21px 23px;border-bottom:1px solid var(--line);display:flex;align-items:start;justify-content:space-between;gap:12px}.drawer-head h2{margin:0;font-size:19px}.drawer-head button{width:30px;height:30px;flex-shrink:0;border:0;font-size:21px;padding:0}.drawer-body{padding:22px}.drawer h3{font-size:14px;margin:0 0 13px}.drawer .detail-info{background:#f7f8fa;padding:13px;border-radius:6px;margin-bottom:20px;font-size:12px;color:#6c7785;line-height:1.7}.detail-info strong{color:var(--ink)}.drawer .summary-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:23px}.drawer .summary-list div{border:1px solid var(--line);padding:11px;border-radius:5px}.drawer .summary-list span{display:block;color:#74808d;font-size:12px;margin-bottom:6px}.drawer .summary-list strong{font-size:19px}.drawer table{white-space:normal}.drawer td,.drawer th{padding:10px!important}.drawer td.num,.drawer th.num{white-space:nowrap}.modal{position:fixed;inset:0;background:#1f273564;z-index:15;display:grid;place-items:center;padding:20px}.modal article{width:560px;max-width:100%;background:white;border-radius:10px;box-shadow:0 20px 80px #0002;padding:23px;max-height:85vh;overflow:auto}.modal article h2{font-size:18px;margin:0 0 15px}.modal article p,.modal li{font-size:13px;line-height:1.8;color:#5b6572}.modal ul{padding-left:20px}.modal footer{display:flex;justify-content:flex-end;margin-top:18px}.mobile-label{display:none}
 @media(max-width:1190px){aside{width:160px;flex-basis:160px}.workspace{padding:22px}.filter-grid{grid-template-columns:minmax(240px,1.5fr) minmax(160px,1fr) minmax(140px,1fr)}th,td{padding-left:12px;padding-right:12px}}@media(max-width:840px){aside{display:none}.workspace{padding:18px 14px}.filter-grid{grid-template-columns:1fr 1fr}.field.date{grid-column:span 2}header{padding:0 12px;gap:10px}.head-right{gap:5px}.head-right label,.avatar,.logo-mark{display:none}.head-right select{max-width:115px}.portal-switch button{padding:0 11px}.logo{font-size:16px}.tablewrap{min-height:200px}.scope-tag{display:none}.filters{padding:15px}.toolbar,.pagefoot{padding-left:13px;padding-right:13px}.toolbar{flex-wrap:wrap}.pagefoot{flex-wrap:wrap}.pagination{margin-left:auto}}@media(max-width:480px){.filter-grid{grid-template-columns:1fr}.field.date{grid-column:auto}.head-right select{font-size:12px}.logo{display:none}.pagehead{margin-bottom:15px}.toolbar-right{margin-left:auto}.drawer .summary-list{grid-template-columns:1fr 1fr}}
@@ -132,11 +132,8 @@ td.neg,tfoot td.neg{color:#f56c6c}
 .compact-filter-row .filter-select{width:154px}
 .compact-filter-row .filter-store{width:205px}
 .compact-filter-row .filter-date{width:356px}
-.compact-filter-row .filter-time{width:140px}
-.compact-filter-row .filter-time-custom{width:220px}
 .compact-filter-row .control,.compact-filter-row .multi-button{height:42px;border-radius:6px;font-size:14px;background-color:#f4f4f4;color:#303133}
 .compact-filter-row select.control:has(option[value="all"]:checked),.compact-filter-row #couponName::placeholder{color:#aaadb1}
-.compact-filter-row #timePreset{color:#606266}
 .compact-filter-row select.control{padding-left:13px}
 .compact-filter-row .multi-button{gap:8px;color:#606266}
 .compact-filter-row .select-chevron{width:8px;height:8px;flex:none;border-right:2px solid #999;border-bottom:2px solid #999;transform:rotate(45deg) translateY(-2px)}
@@ -153,8 +150,6 @@ td.neg,tfoot td.neg{color:#f56c6c}
  .compact-filter-row .filter-name,.compact-filter-row .filter-store{width:100%}
  .compact-filter-row .filter-select{flex:1 1 130px}
  .compact-filter-row .filter-date{width:100%}
- .compact-filter-row .filter-time{width:140px;flex:1 1 130px}
- .compact-filter-row .filter-time-custom{width:100%}
  .compact-actions{gap:8px}
  .compact-actions button{padding:0 16px}
 }
@@ -168,31 +163,31 @@ td.neg,tfoot td.neg{color:#f56c6c}
 .compact-filter-row .select-chevron{width:9px;height:9px;border-width:2px;border-color:#999;margin-right:5px}
 td.name{white-space:normal}
 @media(max-width:620px){.compact-filter-row .filter-store{width:100%}}
+/* 统计周期方案：日期含义直接对应表头，取消每日时段。 */
+.compact-filter-row .filter-date{display:flex;align-items:center;gap:10px;width:350px}
+.date-label{font-size:13px;color:#606266;white-space:nowrap;flex:none}
+.filter-date .daterow{flex:1;min-width:0}
+.period-hint{font-size:12px;line-height:1.6;color:#909399;margin:12px 0 0}
+#mainTable thead .report-group-head th{background:#f8f8f8;color:#606266;text-align:center;font-size:13px;padding:12px 10px;border-bottom:1px solid #e6e6e6}
+#mainTable thead .report-group-head th+th{border-left:1px solid #e2e2e2}
+#mainTable thead .report-group-head th small{display:block;font-weight:400;font-size:11px;color:#909399;margin-top:5px}
+#mainTable thead .report-field-head th{border-top:0}
+#mainTable th.group-start,#mainTable td.group-start{border-left:1px solid #eeeeee}
+#mainTable th[rowspan]{vertical-align:middle}
+.detail-filter-store{grid-column:auto}
+@media(max-width:620px){.compact-filter-row .filter-date{width:100%;flex-wrap:wrap}.date-label{width:100%}.detail-filter-store{grid-column:1/-1}}
 </style></head>
 <body>
 <header>
-  <div class="logo"><span class="logo-mark" id="logoMark">Gpos</span><strong id="brand">GPOS - Demo account</strong></div>
-  <div class="portal-switch" aria-label="原型评审：切换后台"><button id="gposBtn" hidden>返回 GPOS ↗</button><button id="crmBtn">切换至 CRM 后台 ↗</button></div>
-  <div class="head-right"><select id="role" aria-label="演示账号及门店切换"><option value="hq">总部 · Demo account</option><option value="s1">Siam 门店</option><option value="s2">Ari 门店</option><option value="s3">Silom 门店</option></select>
+  <div class="logo"><span class="logo-mark" id="logoMark">CRM</span><strong id="brand">CRM Web Portal - Demo account</strong></div>
+  <div class="head-right"><select id="role" aria-label="演示账号及门店切换"><option value="hq">总部 · Demo account</option><option value="s1">Siam 门店</option><option value="s2">Ari 门店</option><option value="s3">Silom 门店</option><option value="single">独立单店 · Demo account</option></select>
     <span class="head-label"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>中文（简体）<span class="chevron">⌄</span></span>
     <span class="head-label"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 17h14l-2-3v-4a5 5 0 0 0-10 0v4zM10 20a2 2 0 0 0 4 0"/></svg>消息中心</span><span class="avatar">LA</span>
   </div>
 </header>
 <div class="shell">
 <aside>
-  <nav id="gposNav" aria-label="GPOS 后台导航">
-    <div class="nav-group"><span><span class="navicon">▣</span>商品管理</span><span>⌄</span></div>
-    <div class="nav-group"><span><span class="navicon">▤</span>库存管理</span><span>⌄</span></div>
-    <div class="nav-group"><span><span class="navicon">✿</span>营销管理</span><span>⌄</span></div>
-    <div class="nav-group nav-click" id="navCRM"><span><span class="navicon">◉</span>会员营销</span><span>↗</span></div>
-    <div class="nav-group"><span><span class="navicon">▤</span>线上点单</span><span>⌄</span></div>
-    <div class="nav-group"><span><span class="navicon">▣</span>预约</span><span>⌄</span></div>
-    <div class="nav-group"><span><span class="navicon">▤</span>订单管理</span><span>⌄</span></div>
-    <div class="nav-group report-group"><span><span class="navicon">◷</span>报表</span><span>⌃</span></div>
-    <div class="nav-sub">销售报表</div><div class="nav-sub">商品报表</div><div class="nav-sub active">优惠券报表</div>
-    <div class="nav-group"><span><span class="navicon">⚙</span>渠道管理</span><span>⌄</span></div>
-  </nav>
-  <nav id="crmNav" aria-label="CRM 后台导航" hidden>
+  <nav id="crmNav" aria-label="CRM 后台导航">
     <div class="nav-group"><span><span class="navicon">◷</span>CRM 概览</span></div>
     <div class="nav-group"><span><span class="navicon">◉</span>顾客管理</span><span>⌄</span></div>
     <div class="nav-group"><span><span class="navicon">◇</span>会员权益</span><span>⌄</span></div>
@@ -204,92 +199,158 @@ td.name{white-space:normal}
 </aside>
 <main class="workspace">
 <div class="report-page">
-<div class="pagehead"><div><h1 id="pageTitle">优惠券报表</h1><div class="subtext" id="pageIntro">普通券、券码券</div></div><div class="pagehead-right"><span id="scopeTag" class="scope-tag">总部 · 全部授权门店</span><span class="demo-marker">演示数据</span></div></div>
+<div class="pagehead"><div><h1 id="pageTitle">会员优惠券报表</h1></div><div class="pagehead-right"><span id="scopeTag" class="scope-tag">总部 · 全部授权门店</span><span class="demo-marker">演示数据</span></div></div>
 <section class="panel filters" aria-label="筛选条件">
-<div class="compact-filter-row" aria-label="优惠券及时段条件">
+<div class="compact-filter-row" aria-label="优惠券条件">
   <div class="field filter-name"><input class="control" id="couponName" placeholder="请输入优惠券名称" aria-label="优惠券名称" type="search"></div>
-  <div class="field filter-select" id="modeField"><select class="control" id="mode" aria-label="券模式"><option value="all">券模式</option><option value="general">普通券</option><option value="code">券码券</option></select></div>
   <div class="field filter-select"><select class="control" id="type" aria-label="券类型"><option value="all">券类型</option><option>代金券</option><option>折扣券</option><option>商品兑换券</option></select></div>
-  <div class="field filter-time"><select class="control" id="timePreset" aria-label="时段"><option value="all">全天</option><option value="custom">自定义时段</option></select></div>
-  <div class="field filter-time-custom" id="customTime" hidden><div class="timerow"><input type="time" class="control" id="timeStart" value="08:00" aria-label="开始时段"><span>–</span><input type="time" class="control" id="timeEnd" value="18:00" aria-label="结束时段"></div></div>
 </div>
 <div class="compact-filter-row compact-filter-dates" aria-label="门店及日期条件">
   <div class="field filter-store"><div class="multi" id="storeMulti"><button id="storeToggle" class="multi-button placeholder" aria-label="选择门店" aria-expanded="false"><span id="storeLabel">请选择门店</span><span class="select-chevron" aria-hidden="true"></span></button><div class="popover" id="storePop" hidden><label><input type="checkbox" id="allStores">全部门店</label><div id="storeOptions"></div></div></div></div>
-  <div class="field filter-date"><div class="daterow"><input type="date" id="start" class="control" aria-label="开始日期"><span>–</span><input type="date" id="end" class="control" aria-label="结束日期"></div></div>
+  <div class="field filter-date"><label class="date-label" for="start">统计周期</label><div class="daterow"><input type="date" id="start" class="control" aria-label="统计开始日期"><span>–</span><input type="date" id="end" class="control" aria-label="统计结束日期"></div></div>
   <div class="filter-actions compact-actions"><button class="primary" id="apply">查询</button><button id="reset">重置</button></div>
-</div></section>
+</div><p class="period-hint">领取数据按成功领取日期统计；交易数据按结清、退款或实际撤销核销发生日期统计。两类数据均使用同一统计周期。日期可留空，留空表示全部历史。</p></section>
 <section class="panel" aria-label="优惠券统计"><div class="toolbar"><div class="toolbar-left"><span class="count" id="resultCount"></span></div><div class="toolbar-right"><button class="info-button" id="definitions">统计口径</button><button id="export" class="export"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出</button></div></div><div class="tablewrap"><table id="mainTable"><thead></thead><tbody></tbody></table></div><div class="pagefoot"><span id="pageSummary"></span><div class="pagination"><label for="pageSize">每页</label><select id="pageSize" class="page-select"><option>10</option><option>5</option><option>20</option><option>50</option></select><button id="prev" aria-label="上一页">‹</button><span id="pageNumbers"></span><button id="next" aria-label="下一页">›</button></div></div></section>
-<p class="note" id="reportNote">统计范围：所选日期、时段内的交易与退款事件。同一优惠券活动内订单指标按订单 ID 去重。</p>
+<p class="note" id="reportNote">统计周期：最近 30 天。日期可留空，留空表示全部历史。</p>
 </div></main></div>
 <div class="overlay" id="overlay" hidden><section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-dialog-head"><h2 id="detailTitle">统计详情</h2><button id="closeDrawer" aria-label="关闭">×</button></div><div class="detail-dialog-body" id="detailBody"></div></section></div>
-<div id="modal" class="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="definitionTitle"><h2 id="definitionTitle">指标说明</h2><ul><li><strong>核销数量：</strong>结清成功核销张数 − 成功返券/撤销核销张数，按事件发生时间统计。</li><li><strong>优惠金额：</strong>优惠券实际抵扣金额，扣除退款时冲减的优惠金额。</li><li><strong>用券订单数：</strong>成功结清的关联订单数；整单退款当日冲减1单，部分退款不冲减。同一优惠券活动内按订单去重。</li><li><strong>用券订单金额：</strong>关联订单实际消费金额，退款金额在退款发生时冲减；同一优惠券活动内按订单去重。</li><li><strong>领取数量：</strong>会员券成功领取并入账的张数，按领取事件时间统计。无明确领取门店时不拆分门店范围。</li><li><strong>用券会员人数：</strong>查询周期内正向结清且未在本周期被整单退款抵消的关联会员去重人数；不展示负人数。</li><li>券码生成、累计发放及累计核销率属于活动管理侧，本报表不重复展示。</li></ul><footer><button class="primary" id="closeModal">知道了</button></footer></article></div>
+<div id="modal" class="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="definitionTitle"><h2 id="definitionTitle">指标说明</h2><ul>
+<li><strong>统计范围：</strong>仅会员券；普通券、券码券仍在 GPOS 优惠券管理。</li>
+<li><strong>统计周期：</strong>领取数量按成功领取日期统计；核销数量、优惠金额、用券订单数、用券订单金额及用券会员人数按对应交易事件日期统计。所有指标使用同一个统计周期；日期非必填，开始或结束日期留空表示不设边界，两个日期均为空表示全部历史。不是优惠券创建日期或有效期筛选。</li>
+<li><strong>领取数量：</strong>成功领取并入账的实例数。退款或返券不冲减领取量、不恢复累计发行额度。本店创建券显示实际领取量；总部创建券在完整总部范围显示领取总量，在门店或总部部分门店查询时显示「—」。独立单店正常展示。</li>
+<li><strong>来源：</strong>连锁总部显示总部或具体创建门店；连锁门店显示总部或本门店。门店仅能创建本店使用的券。独立单店不展示来源列。</li>
+<li><strong>核销数量：</strong>结清成功核销张数 − 实际成功返券/撤销核销张数。每单最多一张券；试算、自动取消、验券失败及预占不计核销。是否返券由交易规则决定。</li>
+<li><strong>优惠金额：</strong>最终实际券优惠，扣除按原单优惠分摊冲减的金额；其他折扣不计入。</li>
+<li><strong>用券订单数：</strong>成功结清的关联订单数；整单退款当日冲减一单，部分退款不冲减。同一优惠券活动内按订单去重。</li>
+<li><strong>用券订单金额：</strong>关联订单实际消费金额，退款金额在退款发生时冲减；同一优惠券活动内按订单去重。</li>
+<li><strong>用券会员人数：</strong>查询周期内正向结清且未在本周期被整单退款抵消的关联会员去重人数。</li>
+<li><strong>领取渠道：</strong>按实例原始领取链接或会员中心统计，停用或删除后历史归因仍保留；领取与核销按各自事件时间统计。</li>
+</ul><footer><button class="primary" id="closeModal">知道了</button></footer></article></div>
 <div class="toast" id="toast" hidden></div>
 <script>
-const $=id=>document.getElementById(id),inputDate='2026-12-16',storeList=[{id:'s1',name:'Siam 门店'},{id:'s2',name:'Ari 门店'},{id:'s3',name:'Silom 门店'}];
+const $=id=>document.getElementById(id),inputDate='2026-12-23',storeList=[{id:'s1',name:'Siam 门店'},{id:'s2',name:'Ari 门店'},{id:'s3',name:'Silom 门店'}],singleStore={id:'single',name:'独立单店'},allStoreList=[...storeList,singleStore];
 const coupons=[
-{id:'CP-1001',name:'周末消费立减',mode:'general',type:'代金券'},
-{id:'CP-1002',name:'工作日午餐九折',mode:'general',type:'折扣券'},
-{id:'CP-1003',name:'消费赠送饮品',mode:'general',type:'商品兑换券'},
-{id:'CP-1004',name:'节日消费满减',mode:'general',type:'代金券'},
-{id:'CP-1005',name:'下午茶专享折扣',mode:'general',type:'折扣券'},
-{id:'CP-1006',name:'圣诞纸质礼券',mode:'code',type:'代金券'},
-{id:'CP-1007',name:'合作伙伴商品兑换券',mode:'code',type:'商品兑换券'},
-{id:'CP-1008',name:'门店周年纪念券',mode:'code',type:'折扣券'},
-{id:'CP-1009',name:'午餐外带优惠',mode:'general',type:'代金券'},
-{id:'CP-1010',name:'新店体验券',mode:'code',type:'代金券'},
-{id:'CP-1011',name:'饮品任意兑换',mode:'general',type:'商品兑换券'},
-{id:'CP-1012',name:'11月限时优惠（已结束）',mode:'general',type:'代金券'},
-{id:'MC-2001',name:'新会员欢迎礼',mode:'member',type:'代金券'},
-{id:'MC-2002',name:'会员专享九折',mode:'member',type:'折扣券'},
-{id:'MC-2003',name:'会员圣诞饮品兑换',mode:'member',type:'商品兑换券'},
-{id:'MC-2004',name:'会员回馈立减',mode:'member',type:'代金券'},
-{id:'MC-2005',name:'12月会员满额优惠',mode:'member',type:'代金券'},
-{id:'MC-2006',name:'会员生日礼',mode:'member',type:'商品兑换券'}
+{id:'MC-2001',name:'新会员欢迎礼',mode:'member',type:'代金券',owner:'hq'},
+{id:'MC-2002',name:'会员专享九折',mode:'member',type:'折扣券',owner:'hq'},
+{id:'MC-2003',name:'会员圣诞饮品兑换',mode:'member',type:'商品兑换券',owner:'hq'},
+{id:'MC-2004',name:'Siam 门店回馈立减',mode:'member',type:'代金券',owner:'s1'},
+{id:'MC-2005',name:'Ari 门店满额优惠',mode:'member',type:'代金券',owner:'s2'},
+{id:'MC-2006',name:'Silom 周末会员礼',mode:'member',type:'商品兑换券',owner:'s3'},
+{id:'MC-2007',name:'11月新客活动（已结束）',mode:'member',type:'代金券',owner:'hq'},
+{id:'MC-2008',name:'Silom 新年预约领取礼',mode:'member',type:'折扣券',owner:'s3'},
+{id:'SC-1001',name:'新会员欢迎礼',mode:'member',type:'代金券',owner:'single'},
+{id:'SC-1002',name:'会员周末九折',mode:'member',type:'折扣券',owner:'single'},
+{id:'SC-1003',name:'会员生日饮品券',mode:'member',type:'商品兑换券',owner:'single'}
 ];
-const couponMap=new Map(coupons.map(x=>[x.id,x]));const modeNames={general:'普通券',code:'券码券',member:'会员券'};
-const linkDefs=[{id:'default',channel:'默认链接'},{id:'line',channel:'LINE'},{id:'christmas',channel:'圣诞活动'},{id:'facebook',channel:'Facebook'},{id:'center',channel:'会员中心'}];
-let seed=20261216;function rnd(n){seed=(seed*1664525+1013904223)>>>0;return seed%n}function dateAdd(date,n){let d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}function time(){return String(8+rnd(14)).padStart(2,'0')+':'+String(rnd(60)).padStart(2,'0')}
-const events=[],claims=[];let sequence=0;function newOrder(date,store,items,member,amount,at=time()){let o={id:'OD-'+String(++sequence).padStart(6,'0'),date,time:at,store,member,amount,items,kind:'sale',sign:1};events.push(o);return o}
-function refund(o,day,full){let items=o.items.map(i=>({...i,qty:full&&i.returnable?1:0,discount:full?i.discount:Math.round(i.discount/2)}));events.push({id:o.id,date:day,time:'14:20',store:o.store,member:o.member,amount:full?o.amount:Math.round(o.amount/2),items,kind:full?'refund-full':'refund-part',sign:-1})}
-for(let d=0;d<39;d++){let date=dateAdd(inputDate,-d);
-  for(let ci=0;ci<coupons.length;ci++){let c=coupons[ci];if(c.id==='CP-1012'&&date>'2026-11-29')continue;if(c.id==='MC-2003'&&date<'2026-12-05')continue;let count=1+rnd(ci%4===0?11:6);
-    if(c.mode==='member'){let total=count+3+rnd(10);for(let j=0;j<total;j++){let l=linkDefs[rnd(linkDefs.length)];claims.push({coupon:c.id,date,time:time(),member:'M-'+(100+rnd(370)),link:l.id})}}
-    for(let k=0;k<count;k++){let store=storeList[rnd(3)].id, discount=c.type==='折扣券'?20+rnd(45):20+rnd(50), amount=100+rnd(430),member=c.mode==='member'||rnd(3)===0?'M-'+(100+rnd(370)):null, l=c.mode==='member'?linkDefs[rnd(linkDefs.length)].id:null;let items=[{coupon:c.id,qty:1,discount,link:l,returnable:c.mode!=='general'&&rnd(3)!==0}];if(k===0&&ci===0&&d%4===0)items.push({coupon:'CP-1002',qty:1,discount:30,link:null,returnable:false});let o=newOrder(date,store,items,member,amount);
-      if(rnd(23)===0&&dateAdd(date,2)<=inputDate)refund(o,dateAdd(date,2),rnd(3)!==0)
+const couponMap=new Map(coupons.map(x=>[x.id,x]));
+const linkDefs=[
+{id:'default',channel:'默认链接'},
+{id:'line',channel:'LINE'},
+{id:'christmas',channel:'圣诞活动',disabledAfter:'2026-12-08'},
+{id:'poster',channel:'门店宣传海报',disabledAfter:'2026-12-02'},
+{id:'center',channel:'会员中心'},
+{id:'unknown',channel:'未知领取渠道',legacyOnly:true}
+];
+let seed=20261223;
+function rnd(n){seed=(seed*1664525+1013904223)>>>0;return seed%n}
+function dateAdd(date,n){let d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function time(){return String(8+rnd(14)).padStart(2,'0')+':'+String(rnd(60)).padStart(2,'0')}
+const events=[],claims=[];let sequence=0,instanceSeq=0,eventSeq=0;
+function addClaim(c,date,link,member,at=time()){const record={instance:'CI-'+String(++instanceSeq).padStart(6,'0'),coupon:c.id,date,time:at,member,link};claims.push(record);return record}
+function newOrder(date,store,claim,discount,amount,at=time(),entry='POS'){
+  let o={eventId:'EV-'+(++eventSeq),id:'OD-'+String(++sequence).padStart(6,'0'),date,time:at,store,member:claim.member,amount,entry,items:[{coupon:claim.coupon,instance:claim.instance,qty:1,discount,link:claim.link}],kind:'sale',sign:1};
+  events.push(o);return o
+}
+function refund(o,day,full){
+  // Demo models successful refunds without an actual return event; this does not decide the 03 return policy.
+  let items=o.items.map(i=>({...i,qty:0,discount:full?i.discount:Math.floor(i.discount/2)}));
+  events.push({eventId:'EV-'+(++eventSeq),id:o.id,date:day,time:'14:20',store:o.store,member:o.member,entry:o.entry,amount:full?o.amount:Math.floor(o.amount/2),items,kind:full?'refund-full':'refund-part',sign:-1})
+}
+function returnCoupon(o,day){
+  // Only an explicit successful return/reversal from the transaction service reduces redemptions.
+  events.push({eventId:'EV-'+(++eventSeq),id:o.id,date:day,time:'14:30',store:o.store,member:o.member,entry:o.entry,amount:0,items:o.items.map(i=>({...i,discount:0})),kind:'return',sign:-1})
+}
+const available=new Map(coupons.map(c=>[c.id,[]]));
+// Generate claim and redemption facts in chronological order with consistent member, instance and original link.
+for(let d=38;d>=0;d--){
+  let date=dateAdd(inputDate,-d);
+  for(let ci=0;ci<coupons.length;ci++){
+    let c=coupons[ci];
+    if(c.id==='MC-2007'&&date>'2026-11-29')continue;
+    if(c.id==='MC-2003'&&date<'2026-12-05')continue;
+    if(c.id==='MC-2008'&&date<'2026-12-20')continue;
+    let count=2+rnd(8);
+    let links=linkDefs.filter(l=>(!l.disabledAfter||date<=l.disabledAfter)&&(!l.legacyOnly||date<'2026-11-27'));
+    for(let j=0;j<count+3;j++){
+      let l=links[rnd(links.length)];
+      available.get(c.id).push(addClaim(c,date,l.id,'M-'+(100+rnd(370)),'08:00'))
+    }
+    if(c.id==='MC-2008')continue; // claimed but not yet redeemed: must remain visible to full-scope CRM users.
+    for(let k=0;k<count&&available.get(c.id).length;k++){
+      let pool=available.get(c.id),claim=pool.splice(rnd(pool.length),1)[0];
+      let store=c.owner==='hq'?storeList[rnd(storeList.length)].id:c.owner,discount=c.type==='折扣券'?20+rnd(45):20+rnd(50),amount=100+rnd(430);
+      let o=newOrder(date,store,claim,discount,amount,time(),rnd(3)===0?'H5':'POS');
+      if(rnd(17)===0&&dateAdd(date,2)<=inputDate)refund(o,dateAdd(date,2),rnd(3)!==0)
     }
   }
 }
-// 演示跨日售后：单独选12月16日/下午时段可见退款事件；真实数据以服务端为准。
-let demo=newOrder('2026-12-15','s1',[{coupon:'CP-1006',qty:1,discount:50,link:null,returnable:true}],'M-900',300,'11:10');refund(demo,'2026-12-16',true);
-let portal='gpos',role='hq',draftStores=new Set(),applied=null,page=1,pageSize=10,activeDetail=null;let toastTimer;
+// A cross-day example: 12/15 successful order, 12/16 full refund without a return event.
+// The coupon is still counted as redeemed; claim is never reduced/restored by refund.
+let demoClaim=addClaim(couponMap.get('MC-2001'),'2026-12-01','poster','M-900','10:30');
+let demo=newOrder('2026-12-15','s1',demoClaim,50,300,'11:10');refund(demo,'2026-12-16',true);
+let role='hq',draftStores=new Set(),applied=null,page=1,pageSize=10,activeDetail=null;let toastTimer;
 const fmt=n=>n==null?'—':new Intl.NumberFormat('zh-CN',{maximumFractionDigits:0}).format(n);
 const money=n=>n==null?'—':(n<0?'−฿':'฿')+new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.abs(n));
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600)}
-function setDefaultDates(){$('end').value=inputDate;$('start').value=dateAdd(inputDate,-29)}
+function setDefaultDates(){let start=dateAdd(inputDate,-29);$('start').value=start;$('end').value=inputDate}
 function selectedStores(){return role==='hq'?(draftStores.size?Array.from(draftStores):storeList.map(s=>s.id)):[role]}
-function renderStores(){let list=role==='hq'?Array.from(draftStores):[role],all=list.length===storeList.length,placeholder=role==='hq'&&!list.length;
-$('storeOptions').innerHTML=storeList.map(s=>'<label><input type="checkbox" data-store="'+s.id+'" '+(list.includes(s.id)?'checked':'')+' '+(role!=='hq'?'disabled':'')+'>'+esc(s.name)+'</label>').join('');
+function renderStores(){let list=role==='hq'?Array.from(draftStores):[role],all=role==='single'||list.length===storeList.length,placeholder=role==='hq'&&!list.length;
+$('storeOptions').innerHTML=(role==='single'?[singleStore]:storeList).map(s=>'<label><input type="checkbox" data-store="'+s.id+'" '+(list.includes(s.id)?'checked':'')+' '+(role!=='hq'?'disabled':'')+'>'+esc(s.name)+'</label>').join('');
 $('allStores').checked=all;$('allStores').indeterminate=list.length>0&&!all;$('allStores').disabled=role!=='hq';
 $('storeToggle').disabled=role!=='hq';$('storeToggle').classList.toggle('placeholder',placeholder);
-let label=role!=='hq'?storeList.find(s=>s.id===role).name:placeholder?'请选择门店':all?'全部门店':list.map(id=>storeList.find(s=>s.id===id).name).join('、');
+let label=role!=='hq'?allStoreList.find(s=>s.id===role).name:placeholder?'请选择门店':all?'全部门店':list.map(id=>storeList.find(s=>s.id===id).name).join('、');
 $('storeLabel').textContent=label;$('storeToggle').setAttribute('title',placeholder?'未选择门店时，统计全部授权门店':label);
 }
-function resetFilters(){setDefaultDates();$('timePreset').value='all';$('timeStart').value='08:00';$('timeEnd').value='18:00';$('customTime').hidden=true;draftStores=new Set();renderStores();$('mode').value='all';$('type').value='all';$('couponName').value='';apply()}
-function apply(){let start=$('start').value,end=$('end').value;if(!start||!end||start>end){toast('请选择有效的日期范围');return}let stores=selectedStores();if(!stores.length){toast('请至少选择一个门店');return}let custom=$('timePreset').value==='custom',startTime=$('timeStart').value,endTime=$('timeEnd').value;if(custom&&(!startTime||!endTime||startTime===endTime)){toast('请选择有效的开始及结束时段');return}applied={start,end,stores,custom,startTime,endTime,mode:$('mode').value,type:$('type').value,name:$('couponName').value.trim().toLowerCase()};$('scopeTag').textContent=role==='hq'?'总部 · '+(stores.length===storeList.length?'全部授权门店':stores.map(id=>storeList.find(s=>s.id===id).name).join('、')):'门店 · '+storeList.find(s=>s.id===role).name;page=1;render()}
-function dateTimeMatch(o){if(o.date<applied.start||o.date>applied.end)return false;if(!applied.custom)return true;return applied.startTime<applied.endTime?o.time>=applied.startTime&&o.time<applied.endTime:o.time>=applied.startTime||o.time<applied.endTime}
-function candidates(){return coupons.filter(c=>(portal==='crm'?c.mode==='member':c.mode!=='member')&&(portal==='crm'||applied.mode==='all'||c.mode===applied.mode)&&(applied.type==='all'||applied.type===c.type)&&(!applied.name||c.name.toLowerCase().includes(applied.name)||c.id.toLowerCase().includes(applied.name)))}
+function resetFilters(){setDefaultDates();draftStores=new Set();renderStores();$('type').value='all';$('couponName').value='';apply()}
+function validRange(start,end){return !start||!end||start<=end}
+function apply(){let start=$('start').value,end=$('end').value;if(!validRange(start,end)){toast('请选择有效的统计周期');return}let stores=selectedStores();if(!stores.length){toast('请至少选择一个门店');return}applied={start,end,stores,type:$('type').value,name:$('couponName').value.trim().toLowerCase()};$('scopeTag').textContent=role==='hq'?'总部 · '+(stores.length===storeList.length?'全部授权门店':stores.map(id=>storeList.find(s=>s.id===id).name).join('、')):role==='single'?'独立单店':'门店 · '+allStoreList.find(s=>s.id===role).name;page=1;render()}
+function inRange(date,start,end){return (!start||date>=start)&&(!end||date<=end)}
+function dateMatch(o){return inRange(o.date,applied.start,applied.end)}
+function sourceLabel(c){return c.owner==='hq'?'总部':role==='hq'?allStoreList.find(s=>s.id===c.owner)?.name:'本门店'}
+function canSeeClaims(c){
+  if(!c)return false;
+  if(role==='single')return c.owner==='single';
+  if(c.owner==='single')return false;
+  if(c.owner==='hq')return role==='hq'&&applied.stores.length===storeList.length;
+  return applied.stores.includes(c.owner);
+}
+function canSeeActivity(c){return role==='single'?c.owner==='single':c.owner!=='single'&&(c.owner==='hq'||applied.stores.includes(c.owner))}
+function candidates(){return coupons.filter(c=>c.mode==='member'&&canSeeActivity(c)&&(applied.type==='all'||applied.type===c.type)&&(!applied.name||c.name.toLowerCase().includes(applied.name)))}
 function blank(){return {used:0,discount:0,orderCount:0,orderAmount:0,claimed:0,members:new Set(),orders:new Map(),hasEvent:false}}
-function metricFor(cset,link=null){let a=blank(),claimAccessible=role==='hq'&&applied.stores.length===3;for(let e of events){if(!dateTimeMatch(e)||!applied.stores.includes(e.store))continue;let its=e.items.filter(i=>cset.has(i.coupon)&&(link===null||i.link===link));if(!its.length)continue;a.hasEvent=true;a.used+=e.sign*its.reduce((t,i)=>t+i.qty,0);a.discount+=e.sign*its.reduce((t,i)=>t+i.discount,0);if(e.kind==='sale'||e.kind==='refund-full')a.orderCount+=e.sign;a.orderAmount+=e.sign*e.amount;let order=a.orders.get(e.id)||{balance:0,member:e.member};if(e.kind==='sale'||e.kind==='refund-full')order.balance+=e.sign;a.orders.set(e.id,order)}for(let o of a.orders.values()){if(o.balance>0&&o.member)a.members.add(o.member)}if(claimAccessible){for(let claim of claims){if(cset.has(claim.coupon)&&dateTimeMatch(claim)&&(link===null||claim.link===link)){a.claimed++;a.hasEvent=true}}}else a.claimed=null;return {...a,memberCount:a.members.size}}
-function rows(){return candidates().map(c=>({...c,...metricFor(new Set([c.id]))})).filter(c=>c.hasEvent)}
-function columns(){let base=[{key:'name',label:'优惠券名称'},...(portal==='gpos'?[{key:'mode',label:'券模式'}]:[]),{key:'type',label:'券类型'},...(portal==='crm'?[{key:'claimed',label:'领取数量',num:true}]:[]),{key:'used',label:'核销数量',num:true},{key:'discount',label:'优惠金额',num:true,mon:true},{key:'orderCount',label:'用券订单数',num:true},{key:'orderAmount',label:'用券订单金额',num:true,mon:true},...(portal==='crm'?[{key:'memberCount',label:'用券会员人数',num:true},{key:'action',label:'操作'}]:[])];return base}
-function cell(row,col){let v=row[col.key];if(col.key==='name')return '<td class="name">'+esc(row.name)+'</td>';if(col.key==='mode')return '<td><span class="mode-pill '+row.mode+'">'+modeNames[row.mode]+'</span></td>';if(col.key==='action')return '<td><button data-detail="'+row.id+'" class="detail-link">统计详情</button></td>';if(col.num)return '<td class="num '+(v<0?'neg':'')+'">'+(col.mon?money(v):fmt(v))+'</td>';return '<td>'+esc(v)+'</td>'}
-function render(){if(!applied)return;let rr=rows(),cols=columns(),max=Math.max(1,Math.ceil(rr.length/pageSize));page=Math.min(max,page);let visible=rr.slice((page-1)*pageSize,page*pageSize);$('resultCount').textContent='共 '+rr.length+' 个优惠券活动';$('mainTable').querySelector('thead').innerHTML='<tr>'+cols.map(col=>'<th class="'+(col.num?'num':'')+'">'+esc(col.label)+'</th>').join('')+'</tr>';
+function metricFor(cset,link=null){
+  let a=blank(),claimAccessible=Array.from(cset).every(id=>canSeeClaims(couponMap.get(id))),seenEvents=new Set(),seenClaims=new Set(),positiveOrders=new Set(),fullRefundOrders=new Set();
+  for(let e of events){
+    if(seenEvents.has(e.eventId)||!dateMatch(e)||!applied.stores.includes(e.store))continue;
+    let its=e.items.filter(i=>cset.has(i.coupon)&&(link===null||i.link===link));if(!its.length)continue;
+    seenEvents.add(e.eventId);a.hasEvent=true;
+    a.used+=e.sign*its.reduce((t,i)=>t+i.qty,0);a.discount+=e.sign*its.reduce((t,i)=>t+i.discount,0);
+    if(e.kind==='sale'&&!positiveOrders.has(e.id)){positiveOrders.add(e.id);a.orderCount++;a.orderAmount+=e.amount;a.orders.set(e.id,{member:e.member})}
+    if(e.kind==='refund-full'&&!fullRefundOrders.has(e.id)){fullRefundOrders.add(e.id);a.orderCount--;a.orderAmount-=e.amount}
+    if(e.kind==='refund-part')a.orderAmount-=e.amount;
+  }
+  for(let [id,o] of a.orders){if(!fullRefundOrders.has(id)&&o.member)a.members.add(o.member)}
+  if(claimAccessible){for(let claim of claims){if(cset.has(claim.coupon)&&dateMatch(claim)&&(link===null||claim.link===link)&&!seenClaims.has(claim.instance)){seenClaims.add(claim.instance);a.claimed++;a.hasEvent=true}}}else a.claimed=null;
+  return {...a,memberCount:a.members.size}
+}
+function rows(){return candidates().map(c=>({...c,source:sourceLabel(c),...metricFor(new Set([c.id]))})).filter(c=>c.hasEvent)}
+function columns(){return [{key:'name',label:'优惠券名称'},...(role==='single'?[]:[{key:'source',label:'来源'}]),{key:'type',label:'券类型'},{key:'claimed',label:'领取数量',num:true},{key:'used',label:'核销数量',num:true},{key:'discount',label:'优惠金额',num:true,mon:true},{key:'orderCount',label:'用券订单数',num:true},{key:'orderAmount',label:'用券订单金额',num:true,mon:true},{key:'memberCount',label:'用券会员人数',num:true},{key:'action',label:'操作'}]}
+function cell(row,col){let v=row[col.key];if(col.key==='name')return '<td class="name">'+esc(row.name)+'</td>';if(col.key==='action')return '<td><button data-detail="'+row.id+'" class="detail-link">统计详情</button></td>';if(col.num)return '<td class="num '+(v<0?'neg':'')+(['claimed','used'].includes(col.key)?' group-start':'')+'">'+(col.key==='claimed'&&v===null?'<span title="总部券领取量未归属到单个门店，当前范围不展示">—</span>':col.mon?money(v):fmt(v))+'</td>';return '<td>'+esc(v)+'</td>'}
+function render(){if(!applied)return;let rr=rows(),cols=columns(),max=Math.max(1,Math.ceil(rr.length/pageSize));page=Math.min(max,page);let visible=rr.slice((page-1)*pageSize,page*pageSize);$('resultCount').textContent='共 '+rr.length+' 个优惠券活动';$('mainTable').querySelector('thead').innerHTML='<tr class="report-group-head"><th colspan="'+(role==='single'?2:3)+'">优惠券信息</th><th>领取数据<small>按领取日期</small></th><th colspan="5">交易数据<small>按交易事件日期</small></th><th rowspan="2">操作</th></tr><tr class="report-field-head">'+cols.filter(col=>col.key!=='action').map(col=>'<th class="'+(col.num?'num':'')+(['claimed','used'].includes(col.key)?' group-start':'')+'">'+esc(col.label)+'</th>').join('')+'</tr>';
 $('mainTable').querySelector('tbody').innerHTML=visible.length?visible.map(row=>'<tr>'+cols.map(c=>cell(row,c)).join('')+'</tr>').join(''):'<tr><td class="empty" colspan="'+cols.length+'">暂无符合筛选条件的优惠券统计数据</td></tr>';
 $('pageSummary').textContent=rr.length?'显示 '+((page-1)*pageSize+1)+'–'+Math.min(page*pageSize,rr.length)+' 条，共 '+rr.length+' 条':'共 0 条';$('prev').disabled=page===1;$('next').disabled=page>=max;$('pageNumbers').innerHTML=Array.from({length:max},(_,i)=>'<button data-page="'+(i+1)+'" class="'+(i+1===page?'active':'')+'">'+(i+1)+'</button>').join('');$('export').disabled=!rr.length;
-$('reportNote').textContent='统计范围：'+applied.start+' 至 '+applied.end+'；金额以 THB（฿）展示。'+(portal==='crm'?(role==='hq'&&applied.stores.length===3?' 领取数量按成功领取时间统计。':' 当前门店范围无法准确分摊总部统一领券，领取数量显示 —。'):'')+' 本页面为本地模拟数据。';
+$('reportNote').textContent='领取日期：'+(applied.claimStart||'全部历史')+(applied.claimEnd?' 至 '+applied.claimEnd:'')+'；交易日期：'+(applied.tradeStart||'全部历史')+(applied.tradeEnd?' 至 '+applied.tradeEnd:'')+'；金额以 THB（฿）展示。'+(role==='single'||(role==='hq'&&applied.stores.length===storeList.length)?' 领取量按成功领取日期统计。':(role==='hq'?' 所选门店创建券展示领取数量；总部券领取量显示 —。':' 本店创建券展示领取数量；总部券领取量显示 —。'))+' 本页面为本地模拟数据。';
 }
-function setPortal(next){portal=next;let crm=portal==='crm';$('gposBtn').hidden=!crm;$('crmBtn').hidden=crm;$('gposNav').hidden=crm;$('crmNav').hidden=!crm;$('brand').textContent=crm?'CRM Web Portal - Demo account':'GPOS - Demo account';$('logoMark').textContent=crm?'CRM':'Gpos';$('pageTitle').textContent=crm?'会员优惠券报表':'优惠券报表';$('pageIntro').textContent=crm?'会员券':'普通券、券码券';document.title=(crm?'会员优惠券报表':'优惠券报表')+' · '+(crm?'CRM':'GPOS')+' · V6';$('modeField').hidden=crm;$('mode').value='all';$('type').value='all';$('couponName').value='';apply()}
 function getChannelRows(couponId){return linkDefs.map(l=>({...l,...metricFor(new Set([couponId]),l.id)})).filter(x=>x.hasEvent)}
 // 本地生成标准 OOXML 工作簿，不依赖网络或第三方库。
 function xmlEscape(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
@@ -307,11 +368,11 @@ function zipStore(files){const enc=new TextEncoder(),local=[],central=[];let cur
  return new Blob([...local,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 function buildReportWorkbook(){
- let rr=rows(),crm=portal==='crm',cs=columns().filter(c=>c.key!=='action'),activityCols=[cs[0],{key:'id',label:'优惠券 ID'},...cs.slice(1)],aCount=activityCols.length,total=aCount+(crm?3:0),sheetRows=[],merges=[],headerRows=crm?2:1;
+ let rr=rows(),crm=true,cs=columns().filter(c=>c.key!=='action'),activityCols=[cs[0],{key:'id',label:'优惠券 ID'},...cs.slice(1)],aCount=activityCols.length,total=aCount+(crm?3:0),sheetRows=[],merges=[],headerRows=crm?2:1;
  function addRow(values,styles,ht=21){let n=sheetRows.length+1,cells=values.map((v,j)=>{let ref=excelCol(j)+n,st=styles[j]||0;return v===null||v===undefined?'<c r="'+ref+'" s="'+st+'"/>':typeof v==='number'?'<c r="'+ref+'" s="'+st+'"><v>'+v+'</v></c>':'<c r="'+ref+'" s="'+st+'" t="inlineStr"><is><t xml:space="preserve">'+xmlEscape(v)+'</t></is></c>'}).join('');sheetRows.push('<row r="'+n+'" ht="'+ht+'" customHeight="1">'+cells+'</row>')}
  if(crm){let top=Array(total).fill(null);top[0]='优惠券统计';top[aCount]='领取渠道统计';addRow(top,Array(total).fill(1),25);merges.push('A1:'+excelCol(aCount-1)+'1',excelCol(aCount)+'1:'+excelCol(total-1)+'1')}
  addRow([...activityCols.map(c=>c.label),...(crm?['领取渠道','渠道领取数量','渠道核销数量']:[])],Array(total).fill(1),27);
- for(let c of rr){let links=crm?getChannelRows(c.id):[],count=crm?Math.max(1,links.length):1,first=sheetRows.length+1,values=activityCols.map(k=>k.key==='mode'?modeNames[c.mode]:(c[k.key]??'—'));
+ for(let c of rr){let links=crm?getChannelRows(c.id):[],count=crm?Math.max(1,links.length):1,first=sheetRows.length+1,values=activityCols.map(k=>c[k.key]??'—');
   for(let i=0;i<count;i++){let link=links[i],left=i===0?values:Array(aCount).fill(null),right=crm?(link?[link.channel,link.claimed??'—',link.used]:['—','—','—']):[];addRow([...left,...right],[...activityCols.map(k=>k.mon?3:2),...(crm?[2,2,2]:[])])}
   if(count>1)for(let j=0;j<aCount;j++)merges.push(excelCol(j)+first+':'+excelCol(j)+(first+count-1));
  }
@@ -327,10 +388,14 @@ function buildReportWorkbook(){
  'xl/styles.xml':styles,'xl/worksheets/sheet1.xml':ws};
  return zipStore(files)
 }
-function exportWorkbook(){let rr=rows();if(!rr.length)return;let blob=buildReportWorkbook(),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=(portal==='gpos'?'GPOS_优惠券报表_':'CRM_会员优惠券报表_')+applied.start+'_'+applied.end+'.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);toast('已导出全部 '+rr.length+' 个优惠券活动'+(portal==='crm'?'（含领取渠道统计）':''))}
+function exportWorkbook(){let rr=rows();if(!rr.length)return;let blob=buildReportWorkbook(),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='CRM_会员优惠券报表_领取'+(applied.claimStart||'全部')+'-'+(applied.claimEnd||'至今')+'_交易'+(applied.tradeStart||'全部')+'-'+(applied.tradeEnd||'至今')+'.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);toast('已导出全部 '+rr.length+' 个优惠券活动'+'（含领取渠道统计）')}
 
-function openDetail(id){let c=couponMap.get(id);if(!c)return;activeDetail=id;$('detailTitle').textContent='统计详情';let sum=metricFor(new Set([id]));let links=getChannelRows(id);let summary=[['领取数量',fmt(sum.claimed)],['核销数量',fmt(sum.used)],['优惠金额',money(sum.discount)],['用券订单金额',money(sum.orderAmount)]];let content='<div class="detail-basic"><div><span>优惠券名称</span><strong>'+esc(c.name)+'</strong></div><div><span>优惠券 ID</span><strong>'+esc(c.id)+'</strong></div><div><span>优惠券类型</span><strong>'+esc(c.type)+'</strong></div><div><span>券模式</span><strong>'+modeNames[c.mode]+'</strong></div></div><div class="detail-filter"><div class="detail-filter-grid"><div><span>统计日期</span><strong>'+applied.start+' 至 '+applied.end+'</strong></div><div><span>统计时段</span><strong>'+(applied.custom?applied.startTime+' 至 '+applied.endTime:'全天')+'</strong></div><div class="detail-filter-store"><span>统计门店</span><strong>'+(role==='hq'&&applied.stores.length===3?'全部授权门店':esc(applied.stores.map(s=>storeList.find(x=>x.id===s).name).join('、')))+'</strong></div></div>'+(sum.claimed===null?'<p class="filter-notice">当前门店范围无法分摊统一领取数据。</p>':'')+'</div><h3>统计数据</h3><div class="summary-list">'+summary.map(a=>'<div><span>'+a[0]+'</span><strong>'+a[1]+'</strong></div>').join('')+'</div><h3>领取渠道统计</h3><table><thead><tr><th>领取渠道（链接名称）</th><th class="num">领取数量</th><th class="num">核销数量</th></tr></thead><tbody>'+links.map(l=>'<tr><td>'+esc(l.channel)+'</td><td class="num">'+fmt(l.claimed)+'</td><td class="num">'+fmt(l.used)+'</td></tr>').join('')+'</tbody></table><p class="note">按领取时的链接 ID 归属统计，渠道名称沿用建券时配置的链接名称；会员中心为非链接领取入口。实际外部投放平台不单独识别。</p>';$('detailBody').innerHTML=content;$('overlay').hidden=false;$('closeDrawer').focus()}
+function openDetail(id){let c=couponMap.get(id);if(!c||!canSeeActivity(c)||!rows().some(r=>r.id===id))return;activeDetail=id;$('detailTitle').textContent='统计详情';let sum=metricFor(new Set([id]));let links=getChannelRows(id);let summary=[['领取数量',fmt(sum.claimed)],['核销数量',fmt(sum.used)],['优惠金额',money(sum.discount)],['用券订单金额',money(sum.orderAmount)]];let content='<div class="detail-basic"><div><span>优惠券名称</span><strong>'+esc(c.name)+'</strong></div><div><span>优惠券 ID</span><strong>'+esc(c.id)+'</strong></div><div><span>优惠券类型</span><strong>'+esc(c.type)+'</strong></div><div><span>券模式</span><strong>会员券</strong></div>'+(role==='single'?'':'<div><span>来源</span><strong>'+esc(sourceLabel(c))+'</strong></div>')+'</div><div class="detail-filter"><div class="detail-filter-grid"><div><span>领取日期</span><strong>'+(applied.claimStart||'全部历史')+(applied.claimEnd?' 至 '+applied.claimEnd:'')+'</strong></div><div><span>交易日期</span><strong>'+(applied.tradeStart||'全部历史')+(applied.tradeEnd?' 至 '+applied.tradeEnd:'')+'</strong></div><div class="detail-filter-store"><span>统计门店</span><strong>'+(role==='hq'&&applied.stores.length===storeList.length?'全部授权门店':esc(applied.stores.map(s=>allStoreList.find(x=>x.id===s).name).join('、')))+'</strong></div></div>'+(sum.claimed===null?'<p class="filter-notice">总部券领取量仅在完整总部统计范围可见。</p>':'')+'</div><h3>统计数据</h3><div class="summary-list">'+summary.map(a=>'<div><span>'+a[0]+'</span><strong>'+a[1]+'</strong></div>').join('')+'</div><h3>领取渠道统计</h3><table><thead><tr><th>领取渠道（链接名称）</th><th class="num">领取数量</th><th class="num">核销数量</th></tr></thead><tbody>'+links.map(l=>'<tr><td>'+esc(l.channel)+'</td><td class="num">'+fmt(l.claimed)+'</td><td class="num">'+fmt(l.used)+'</td></tr>').join('')+'</tbody></table><p class="note">按原始链接 ID 或会员中心入口统计；停用或删除的链接仍保留历史归因。领取和核销按各自事件时间统计，并非同批领取的转化率；实际外部平台不单独识别。</p>';$('detailBody').innerHTML=content;$('overlay').hidden=false;$('closeDrawer').focus()}
+/* V10：统一统计周期；领取与交易指标在同一周期内按各自事件日期计算。 */
+function render(){if(!applied)return;let rr=rows(),cols=columns(),max=Math.max(1,Math.ceil(rr.length/pageSize));page=Math.min(max,page);let visible=rr.slice((page-1)*pageSize,page*pageSize);$('resultCount').textContent='共 '+rr.length+' 个优惠券活动';$('mainTable').querySelector('thead').innerHTML='<tr>'+cols.map(col=>'<th class="'+(col.num?'num':'')+(['claimed','used'].includes(col.key)?' group-start':'')+'">'+esc(col.label)+'</th>').join('')+'</tr>';$('mainTable').querySelector('tbody').innerHTML=visible.length?visible.map(row=>'<tr>'+cols.map(c=>cell(row,c)).join('')+'</tr>').join(''):'<tr><td class="empty" colspan="'+cols.length+'">暂无符合筛选条件的优惠券统计数据</td></tr>';$('pageSummary').textContent=rr.length?'显示 '+((page-1)*pageSize+1)+'–'+Math.min(page*pageSize,rr.length)+' 条，共 '+rr.length+' 条':'共 0 条';$('prev').disabled=page===1;$('next').disabled=page>=max;$('pageNumbers').innerHTML=Array.from({length:max},(_,i)=>'<button data-page="'+(i+1)+'" class="'+(i+1===page?'active':'')+'">'+(i+1)+'</button>').join('');$('export').disabled=!rr.length;$('reportNote').textContent='统计周期：'+(applied.start||'全部历史')+(applied.end?' 至 '+applied.end:'')+'；领取量按成功领取日期统计，交易指标按对应事件日期统计；金额以 THB（฿）展示。'+(role==='single'||(role==='hq'&&applied.stores.length===storeList.length)?' 领取量正常展示。':(role==='hq'?' 所选门店创建券展示领取数量；总部券领取量显示 —。':' 本店创建券展示领取数量；总部券领取量显示 —。'))+' 本页面为本地模拟数据。'}
+function exportWorkbook(){let rr=rows();if(!rr.length)return;let blob=buildReportWorkbook(),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='CRM_会员优惠券报表_'+(applied.start||'全部')+'-'+(applied.end||'至今')+'.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);toast('已导出全部 '+rr.length+' 个优惠券活动'+'（含领取渠道统计）')}
+function openDetail(id){let c=couponMap.get(id);if(!c||!canSeeActivity(c)||!rows().some(r=>r.id===id))return;activeDetail=id;$('detailTitle').textContent='统计详情';let sum=metricFor(new Set([id]));let links=getChannelRows(id);let summary=[['领取数量',fmt(sum.claimed)],['核销数量',fmt(sum.used)],['优惠金额',money(sum.discount)],['用券订单金额',money(sum.orderAmount)]];let content='<div class="detail-basic"><div><span>优惠券名称</span><strong>'+esc(c.name)+'</strong></div><div><span>优惠券 ID</span><strong>'+esc(c.id)+'</strong></div><div><span>优惠券类型</span><strong>'+esc(c.type)+'</strong></div><div><span>券模式</span><strong>会员券</strong></div>'+(role==='single'?'':'<div><span>来源</span><strong>'+esc(sourceLabel(c))+'</strong></div>')+'</div><div class="detail-filter"><div class="detail-filter-grid"><div><span>统计周期</span><strong>'+(applied.start||'全部历史')+(applied.end?' 至 '+applied.end:'')+'</strong></div><div class="detail-filter-store"><span>统计门店</span><strong>'+(role==='hq'&&applied.stores.length===storeList.length?'全部授权门店':esc(applied.stores.map(s=>allStoreList.find(x=>x.id===s).name).join('、')))+'</strong></div></div>'+(sum.claimed===null?'<p class="filter-notice">总部券领取量仅在完整总部统计范围可见。</p>':'')+'</div><h3>统计数据</h3><div class="summary-list">'+summary.map(a=>'<div><span>'+a[0]+'</span><strong>'+a[1]+'</strong></div>').join('')+'</div><h3>领取渠道统计</h3><table><thead><tr><th>领取渠道（链接名称）</th><th class="num">领取数量</th><th class="num">核销数量</th></tr></thead><tbody>'+links.map(l=>'<tr><td>'+esc(l.channel)+'</td><td class="num">'+fmt(l.claimed)+'</td><td class="num">'+fmt(l.used)+'</td></tr>').join('')+'</tbody></table><p class="note">领取数量按成功领取日期统计，交易指标按对应事件日期统计；各指标均使用同一统计周期，并非同批领取的转化率。停用或删除的链接仍保留历史归因。</p>';$('detailBody').innerHTML=content;$('overlay').hidden=false;$('closeDrawer').focus()}
 function closeDetail(){$('overlay').hidden=true;activeDetail=null}
-$('timePreset').onchange=()=>$('customTime').hidden=$('timePreset').value!=='custom';$('storeToggle').onclick=()=>{let v=$('storePop').hidden;$('storePop').hidden=!v;$('storeToggle').setAttribute('aria-expanded',String(v))};$('allStores').onchange=e=>{draftStores=new Set(e.target.checked?storeList.map(s=>s.id):[]);renderStores()};$('storeOptions').onchange=e=>{let id=e.target.dataset.store;if(!id)return;if(e.target.checked)draftStores.add(id);else draftStores.delete(id);renderStores()};document.addEventListener('click',e=>{if(!$('storeMulti').contains(e.target)){$('storePop').hidden=true;$('storeToggle').setAttribute('aria-expanded','false')}});$('apply').onclick=apply;$('reset').onclick=resetFilters;$('couponName').addEventListener('keydown',e=>{if(e.key==='Enter')apply()});$('gposBtn').onclick=()=>setPortal('gpos');$('crmBtn').onclick=()=>setPortal('crm');$('navCRM').onclick=()=>setPortal('crm');$('role').onchange=e=>{role=e.target.value;draftStores=new Set();$('storePop').hidden=true;renderStores();apply()};$('export').onclick=exportWorkbook;$('pageSize').onchange=e=>{pageSize=Number(e.target.value);page=1;render()};$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};$('pageNumbers').onclick=e=>{if(e.target.dataset.page){page=Number(e.target.dataset.page);render()}};$('mainTable').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.detail)openDetail(b.dataset.detail)});$('closeDrawer').onclick=closeDetail;$('overlay').onclick=e=>{if(e.target===$('overlay'))closeDetail()};$('definitions').onclick=()=>{$('modal').hidden=false;$('closeModal').focus()};$('closeModal').onclick=()=>$('modal').hidden=true;$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('modal').hidden)$('modal').hidden=true;else if(!$('overlay').hidden)closeDetail();else { $('storePop').hidden=true; }}});resetFilters();
+$('storeToggle').onclick=()=>{let v=$('storePop').hidden;$('storePop').hidden=!v;$('storeToggle').setAttribute('aria-expanded',String(v))};$('allStores').onchange=e=>{draftStores=new Set(e.target.checked?storeList.map(s=>s.id):[]);renderStores()};$('storeOptions').onchange=e=>{let id=e.target.dataset.store;if(!id)return;if(e.target.checked)draftStores.add(id);else draftStores.delete(id);renderStores()};document.addEventListener('click',e=>{if(!$('storeMulti').contains(e.target)){$('storePop').hidden=true;$('storeToggle').setAttribute('aria-expanded','false')}});$('apply').onclick=apply;$('reset').onclick=resetFilters;$('couponName').addEventListener('keydown',e=>{if(e.key==='Enter')apply()});$('role').onchange=e=>{role=e.target.value;draftStores=new Set();$('storePop').hidden=true;renderStores();apply()};$('export').onclick=exportWorkbook;$('pageSize').onchange=e=>{pageSize=Number(e.target.value);page=1;render()};$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};$('pageNumbers').onclick=e=>{if(e.target.dataset.page){page=Number(e.target.dataset.page);render()}};$('mainTable').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.detail)openDetail(b.dataset.detail)});$('closeDrawer').onclick=closeDetail;$('overlay').onclick=e=>{if(e.target===$('overlay'))closeDetail()};$('definitions').onclick=()=>{$('modal').hidden=false;$('closeModal').focus()};$('closeModal').onclick=()=>$('modal').hidden=true;$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('modal').hidden)$('modal').hidden=true;else if(!$('overlay').hidden)closeDetail();else { $('storePop').hidden=true; }}});resetFilters();
 </script>
 </body></html>
