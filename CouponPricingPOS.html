@@ -77,7 +77,14 @@ const demoCodeErrors=[
  {code:"382719405652",label:"已有其他优惠",message:"当前订单已使用其他互斥优惠，请先移除或确认替换。"},
  {code:"382719405653",label:"使用次数已达上限",message:"该优惠券已达到每单或每会员的使用次数上限。"},
  {code:"382719405654",label:"网络异常",message:"网络异常，未完成验券。请重试，原优惠保持不变。"},
- {code:"382719405655",label:"服务暂不可用",message:"暂时无法校验优惠券，请稍后重试。"}
+ {code:"382719405655",label:"服务暂不可用",message:"暂时无法校验优惠券，请稍后重试。"},
+ {code:"382719405656",label:"券码不存在",message:"未找到该优惠券，请检查券码是否正确。"},
+ {code:"382719405657",label:"未关联会员",message:"请先关联会员后使用该优惠券。"},
+ {code:"382719405658",label:"规格/加料不符",message:"当前商品规格或加料不符合该优惠券条件。"},
+ {code:"382719405659",label:"重复添加",message:"该券已应用于当前订单，不会重复抵扣。"},
+ {code:"382719405660",label:"券被冻结",message:"该优惠券当前不可用，请联系门店。"},
+ {code:"382719405661",label:"锁券失败",message:"优惠券暂时无法使用，请重试；原优惠保持不变。"},
+ {code:"382719405662",label:"商户不适用",message:"该优惠券不属于当前商户。"}
 ];
 let state={cart:{pork:1},member:null,selected:null,manual:0,view:"offers",tab:"benefits",scenario:"all"};
 let timer,activeDialog=null;
