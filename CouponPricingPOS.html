@@ -178,8 +178,8 @@ function applyOffer(id,source){
  const o=getOffer(id),reason=validate(o);
  if(reason){info("优惠券不可用",reason);return}
  if(o.id===state.selected){source==="scan"?info("该券已使用","该券已应用于当前订单，不会重复抵扣。"):removeOffer();return}
- if(state.manual&&o.kind==="coupon"){
-  info("组合待验证","本原型暂不模拟优惠券与手动整单折扣的未确认组合。请先移除手动折扣再体验用券。此提示仅为演示限制，不代表正式产品互斥规则。");return
+ if(state.manual&&o.kind==="coupon"&&o.mode!=="general"){
+  info("组合待确认","通用券可与手动整单折扣叠加；会员券与券码券的组合关系仍需联验。请先移除手动折扣再体验此券。");return
  }
  const cur=effective();
  if(state.selected&&source!=="scan"){notify("请先移除当前促销或优惠券。");return}
@@ -220,7 +220,7 @@ function benefitsBody(){
  return note+promoPart+couponPart;
 }
 function manualBody(){
- return '<div class="manual"><h2>请输入手动整单折扣</h2><div class="manualinput"><input type="number" id="manualInput" min="0" max="100" step="1" inputmode="decimal" value="'+state.manual+'" aria-label="手动折扣百分比"><span>%</span></div><div class="keys">'+["1","2","3","4","5","6","7","8","9","0","00","⌫"].map(n=>'<button data-key="'+n+'">'+n+'</button>').join("")+'</div><div class="manual-actions"><button class="secondary" id="manual-clear">清除</button><button class="primary" id="manual-apply">确认折扣</button></div></div><div class="infobar"><span>ℹ</span><span>本演示仅模拟已验证的促销/会员等级折扣与手动整单折扣叠加。券与手动折扣、让价的关系待实测，不在此原型中预设。</span></div>'
+ return '<div class="manual"><h2>请输入手动整单折扣</h2><div class="manualinput"><input type="number" id="manualInput" min="0" max="100" step="1" inputmode="decimal" value="'+state.manual+'" aria-label="手动折扣百分比"><span>%</span></div><div class="keys">'+["1","2","3","4","5","6","7","8","9","0","00","⌫"].map(n=>'<button data-key="'+n+'">'+n+'</button>').join("")+'</div><div class="manual-actions"><button class="secondary" id="manual-clear">清除</button><button class="primary" id="manual-apply">确认折扣</button></div></div><div class="infobar"><span>ℹ</span><span>通用券与手动整单折扣沿用现状可叠加；会员券、券码券与手动折扣的组合关系待联验。</span></div>'
 }
 function menuBody(){
  return '<div class="menuhead"><h2>POS菜单</h2><span class="fieldnote">点击商品加入订单</span></div><div class="menugrid">'+products.map(p=>'<button class="food" data-product="'+p.id+'"><span><span class="foodname">'+p.name+'</span><br><span class="fieldnote">'+p.note+'</span></span><span class="foodprice">'+money(p.price)+'</span><span class="plus">+</span></button>').join("")+'</div>'
@@ -239,7 +239,7 @@ function left(){
  $("manual-clear").onclick=()=>{state.manual=0;render();notify("已移除手动整单折扣")};
  $("manual-apply").onclick=()=>{
   let n=Number(input.value);if(!Number.isFinite(n)||n<0||n>100){info("折扣无效","请输入 0–100% 的折扣。");return}
-  if(n&&getOffer(state.selected)?.kind==="coupon"){info("组合待验证","优惠券与手动整单折扣的计算关系尚未确认。本原型不演示这一组合，不代表正式产品规则。");return}
+  if(n&&getOffer(state.selected)?.kind==="coupon"&&getOffer(state.selected)?.mode!=="general"){info("组合待确认","通用券可与手动整单折扣叠加；会员券与券码券的组合关系仍需联验。本次暂不应用该组合。");return}
   if(!subtotal()){info("购物车为空","请先添加商品。");return}
   state.manual=n;render();notify(n?"手动整单折扣已应用":"已移除手动整单折扣")
  }
