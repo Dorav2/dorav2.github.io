@@ -362,7 +362,7 @@ switchTab=function(t){
     const presetHtml=presets.map(c=>{const x=records.find(v=>v.id===c.key),ended=x&&x.status!=='启用中';return '<div class="v8ChannelRow"><span>'+esc(c.name)+'</span>'+(ended?'<span class="muted">已结束</span>':'<span><button data-v8="copy-preset" data-key="'+esc(c.key)+'">复制</button><button data-v8="end-preset" data-lid="'+esc(c.key)+'">结束</button></span>')+'</div>';}).join('');
     const customHtml=customs.length?'<div class="channelHint v8Divider">自定义链接</div>'+customs.map(x=>{
       const ended=x.status==='已结束'||x.status==='已停用';
-      const actions=x.status==='启用中'?'<button data-v8="copy-custom" data-lid="'+esc(x.id)+'">复制</button><button data-v8="more" data-lid="'+esc(x.id)+'">更多</button>':x.claims===0?'<button data-v8="more" data-lid="'+esc(x.id)+'">更多</button>':'<span class="muted">已结束</span>';
+      const actions=x.status==='启用中'?'<button data-v8="copy-custom" data-lid="'+esc(x.id)+'">复制</button><button data-v8="end" data-lid="'+esc(x.id)+'">结束</button>':x.claims===0?'<button data-v8="delete" data-lid="'+esc(x.id)+'">删除</button>':'<span class="muted">已结束</span>';
       return '<div class="v8ChannelRow" data-link-row="'+esc(x.id)+'"><span title="'+esc(x.name)+'">'+esc(x.name)+(ended?' <small class="muted">（已结束）</small>':'')+'</span><span>'+actions+'</span></div>';
     }).join(''):'<div class="channelHint v8Divider">暂无自定义链接</div>';
     const fallbackGeneral=defaultLink?'':'<button data-v8="copy-preset" data-key="general">通用链接 <span>复制</span></button>';
@@ -376,11 +376,6 @@ switchTab=function(t){
       if(act==='copy-preset'){copyClaim(id,a.dataset.key);closeChannelMenu();}
       if(act==='end-preset'){disableCouponLink(id,lid);closeChannelMenu();}
       if(act==='copy-custom'){copyCouponLink(id,lid);closeChannelMenu();}
-      if(act==='more'){
-        const row=a.closest('[data-link-row]');row.querySelector('.v8ActionMenu')?.remove();
-        const x=linkRecords(d).find(v=>v.id===lid),canDelete=x&&x.claims===0&&(x.status==='已结束'||x.status==='已停用'),canEnd=x&&x.status==='启用中';
-        row.insertAdjacentHTML('beforeend','<span class="v8ActionMenu">'+(canEnd?'<button data-v8="end" data-lid="'+esc(lid)+'">结束</button>':'')+(canDelete?'<button data-v8="delete" data-lid="'+esc(lid)+'">删除</button>':'')+'</span>');
-      }
       if(act==='end'){disableCouponLink(id,lid);closeChannelMenu();}
       if(act==='delete'){deleteCouponLink(id,lid);closeChannelMenu();}
       if(act==='create'){closeChannelMenu();createCouponLink(id);}
