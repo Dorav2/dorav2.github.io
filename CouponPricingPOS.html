@@ -65,26 +65,13 @@ const offers=[
 ];
 // 演示用错误券码：真实环境由验券服务返回错误原因，不由前端根据券码猜测。
 const demoCodeErrors=[
- {code:"382719405643",label:"未开始",message:"该优惠券尚未开始，暂不可使用。"},
- {code:"382719405644",label:"活动已结束",message:"该优惠券活动已结束，暂不可使用。"},
- {code:"382719405645",label:"券码失效",message:"该券码已失效或已被作废。"},
- {code:"382719405646",label:"门店不适用",message:"该优惠券不适用于当前门店。"},
- {code:"382719405647",label:"渠道不适用",message:"该优惠券不适用于当前收银渠道。"},
- {code:"382719405648",label:"会员归属不符",message:"该优惠券不属于当前会员账户，请切换正确会员后重试。"},
- {code:"382719405649",label:"未达使用门槛",message:"订单金额未达到该优惠券的使用门槛。"},
- {code:"382719405650",label:"缺少适用商品",message:"当前订单没有符合条件的商品，无法使用该优惠券。"},
- {code:"382719405651",label:"数量不足",message:"当前订单中的适用商品数量不足，无法使用该优惠券。"},
- {code:"382719405652",label:"已有其他优惠",message:"当前订单已使用其他互斥优惠，请先移除或确认替换。"},
- {code:"382719405653",label:"使用次数已达上限",message:"该优惠券已达到每单或每会员的使用次数上限。"},
- {code:"382719405654",label:"网络异常",message:"网络异常，未完成验券。请重试，原优惠保持不变。"},
- {code:"382719405655",label:"服务暂不可用",message:"暂时无法校验优惠券，请稍后重试。"},
- {code:"382719405656",label:"券码不存在",message:"未找到该优惠券，请检查券码是否正确。"},
- {code:"382719405657",label:"未关联会员",message:"请先关联会员后使用该优惠券。"},
- {code:"382719405658",label:"规格/加料不符",message:"当前商品规格或加料不符合该优惠券条件。"},
- {code:"382719405659",label:"重复添加",message:"该券已应用于当前订单，不会重复抵扣。"},
- {code:"382719405660",label:"券被冻结",message:"该优惠券当前不可用，请联系门店。"},
- {code:"382719405661",label:"锁券失败",message:"优惠券暂时无法使用，请重试；原优惠保持不变。"},
- {code:"382719405662",label:"商户不适用",message:"该优惠券不属于当前商户。"}
+ {code:"382719405641",label:"已失效",message:"优惠券已失效或已使用。"},
+ {code:"382719405642",label:"已使用",message:"优惠券已失效或已使用。"},
+ {code:"382719405643",label:"券码无效",message:"券码无效，请检查后重试。"},
+ {code:"382719405644",label:"不适用",message:"当前门店、会员或订单不适用该优惠券。"},
+ {code:"382719405645",label:"条件不满足",message:"当前订单未满足使用条件。"},
+ {code:"382719405646",label:"优惠冲突",message:"当前订单已有其他优惠，请先移除或确认替换。"},
+ {code:"382719405647",label:"系统异常",message:"暂时无法校验优惠券，请稍后重试。"}
 ];
 let state={cart:{pork:1},member:null,selected:null,manual:0,view:"offers",tab:"benefits",scenario:"all"};
 let timer,activeDialog=null;
@@ -205,7 +192,7 @@ function applyOffer(id,source){
 function removeOffer(){state.selected=null;render();notify(effective()?"已移除优惠，恢复会员等级折扣":"已移除优惠")}
 function scanDialog(){
  if(state.view!=="offers"||state.tab!=="benefits"||!hasCodeActivity())return;
- const validExamples=offers.filter(o=>o.mode==="code"&&configured(o)).map(o=>'<button data-fill="'+o.code+'"><span class="example-code">'+o.code+'</span><span class="example-name">'+(o.type==="cash"?(o.status==="expired"?"已过期":o.status==="used"?"已核销":"代金券"):o.type==="percent"?"咖啡折扣券":"商品兑换券")+'</span></button>').join("");
+ const validExamples=offers.filter(o=>o.mode==="code"&&configured(o)&&!o.status).map(o=>'<button data-fill="'+o.code+'"><span class="example-code">'+o.code+'</span><span class="example-name">'+(o.type==="cash"?"代金券":o.type==="percent"?"咖啡折扣券":"商品兑换券")+'</span></button>').join("");
  const errorExamples=demoCodeErrors.map(o=>'<button data-fill="'+o.code+'"><span class="example-code">'+o.code+'</span><span class="example-name">'+o.label+'</span></button>').join("");
  showModal('<div class="modalheader"><h2>添加券码</h2><button data-close class="close">×</button></div><p>在此窗口扫描纸质券的二维码或条形码，或手动输入12位数字券码。</p><input autocomplete="off" aria-label="12位数字券码" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" class="scaninput" id="scan-code" placeholder="输入12位数字券码"><div class="demo-title">可用券示例</div><div class="samples examples">'+validExamples+'</div><div class="demo-title error">错误状态示例</div><div class="samples examples demo-errors">'+errorExamples+'</div><div class="fieldnote">演示券码仅用于查看交互结果，不代表真实券码。</div><div class="modalactions"><button data-close class="secondary">取消</button><button class="primary" id="scan-confirm">确认</button></div>',m=>{
  m.querySelectorAll("[data-fill]").forEach(b=>b.onclick=()=>{$("scan-code").value=b.dataset.fill;$("scan-code").focus()});
