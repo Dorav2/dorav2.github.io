@@ -178,8 +178,8 @@ switchTab=function(t){
   function renderLinkTable(d){
     const a=ensureLinks(d),ordered=[...a.filter(x=>x.isDefault),...a.filter(x=>!x.isDefault&&x.status!=="已删除").sort((x,y)=>new Date(y.created)-new Date(x.created))];
     return '<div class="detailsection actionhead">领券链接管理 <span><a id="v7CreateLink">＋ 创建链接</a></span></div><table><thead><tr><th>链接名称</th><th>链接地址</th><th>状态</th><th>领取数量</th><th>创建时间</th><th>操作</th></tr></thead><tbody>'+
-      ordered.map(x=>{const del=x.claims===0&&!x.isDefault&&(x.status==="启用中"||x.status==="已结束"||x.status==="已停用");const end=x.status==="启用中"&&!x.isDefault;const act=x.status==="启用中"?'<a data-v7="copy" data-id="'+x.id+'">复制链接</a>　'+(end?'<a data-v7="disable" data-id="'+x.id+'">结束</a>':'')+(del?'　<a data-v7="delete" data-id="'+x.id+'">删除</a>':''):del?'<a data-v7="delete" data-id="'+x.id+'">删除</a>':x.claims>0&&x.status!=="启用中"?'<span class="muted">有领取记录，不可删除</span>':'—';return '<tr><td>'+esc(x.name)+'</td><td title="'+esc(x.url)+'" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.url)+'</td><td>'+esc(x.status==="已停用"?"已结束":x.status)+'</td><td>'+x.claims+'</td><td>'+esc(x.created||"—")+'</td><td>'+act+'</td></tr>';}).join("")+ 
-      '</tbody></table><p class="hint">默认链接不可结束或删除；自定义链接可结束。无领取记录的自定义链接可删除；已有领取记录的链接只能结束并保留历史数据。每张优惠券最多创建10条自定义链接。</p>';
+      ordered.map(x=>{const del=x.claims===0&&!x.isDefault&&(x.status==="启用中"||x.status==="已结束"||x.status==="已停用");const end=x.status==="启用中";const act=x.status==="启用中"?'<a data-v7="copy" data-id="'+x.id+'">复制链接</a>　'+(end?'<a data-v7="disable" data-id="'+x.id+'">结束</a>':'')+(del?'　<a data-v7="delete" data-id="'+x.id+'">删除</a>':''):del?'<a data-v7="delete" data-id="'+x.id+'">删除</a>':x.claims>0&&x.status!=="启用中"?'<span class="muted">有领取记录，不可删除</span>':'—';return '<tr><td>'+esc(x.name)+'</td><td title="'+esc(x.url)+'" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.url)+'</td><td>'+esc(x.status==="已停用"?"已结束":x.status)+'</td><td>'+x.claims+'</td><td>'+esc(x.created||"—")+'</td><td>'+act+'</td></tr>';}).join("")+ 
+      '</tbody></table><p class="hint">默认链接可结束但不可删除；自定义链接可结束。无领取记录的自定义链接可删除；已有领取记录的链接只能结束并保留历史数据。每张优惠券最多创建10条自定义链接。</p>';
   }
   function qrSvgData(text){
     return new Promise(resolve=>{
@@ -342,6 +342,7 @@ switchTab=function(t){
 /* V8: expose custom claim-link lifecycle actions from the list menu. */
 (function(){
   const presetKeys=new Set(['general','line','sms','whatsapp']);
+  const style=document.createElement('style');style.textContent='.channelMenu{position:fixed}.v8ChannelRow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 6px;font-size:14px}.v8ChannelRow>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.v8ChannelRow>span:last-child{display:flex;align-items:center;gap:12px;white-space:nowrap}.v8ChannelRow button{width:auto;border:0;background:none;padding:0;color:#ff6500;font-size:14px}.v8ChannelRow button[data-v8="end-default"],.v8ChannelRow button[data-v8="more"]{color:#303133}.v8Divider{border-top:1px solid #eee;margin-top:4px}.v8ActionMenu{position:absolute;right:6px;top:34px;z-index:2;display:flex!important;gap:12px!important;padding:9px 10px;background:#fff;border:1px solid #eee;border-radius:4px;box-shadow:0 3px 12px #0002}.v8ActionMenu button{color:#303133!important}';document.head.appendChild(style);
   function linkRecords(d){
     const out=Array.isArray(d.links)?d.links.slice():[];
     (d.channels||[]).forEach(c=>{if(!out.some(x=>x.id===c.key))out.push({id:c.key,name:c.name,url:claimURL(d,c.key),status:'启用中',created:d.created,isDefault:false});});
@@ -352,25 +353,33 @@ switchTab=function(t){
     e.stopPropagation();closeChannelMenu();
     const d=db.find(x=>x.id===id);if(!d)return;
     const menu=document.createElement('div');menu.id='channelMenu';menu.className='channelMenu';
+    const records=linkRecords(d),defaultLink=records.find(x=>x.isDefault);
     const presets=channels(d).filter(c=>presetKeys.has(c.key));
-    const customs=linkRecords(d).filter(x=>!x.isDefault&&!presetKeys.has(x.id)&&x.status!=='已删除');
+    const customs=records.filter(x=>!x.isDefault&&!presetKeys.has(x.id)&&x.status!=='已删除');
+    const general=defaultLink?'<div class="v8ChannelRow"><span>通用链接</span>'+(defaultLink.status==='启用中'?'<span><button data-v8="copy-default" data-lid="'+esc(defaultLink.id)+'">复制</button><button data-v8="end-default" data-lid="'+esc(defaultLink.id)+'">结束</button></span>':'<span class="muted">已结束</span>')+'</div>':'';
     const presetHtml=presets.map(c=>'<button data-v8="copy-preset" data-key="'+esc(c.key)+'">'+esc(c.name)+' <span>复制</span></button>').join('');
-    const customHtml=customs.length?'<div class="channelHint" style="border-top:1px solid #eee;margin-top:4px">自定义链接</div>'+customs.map(x=>{
+    const customHtml=customs.length?'<div class="channelHint v8Divider">自定义链接</div>'+customs.map(x=>{
       const ended=x.status==='已结束'||x.status==='已停用';
-      const actions=x.status==='启用中'?'<button data-v8="copy-custom" data-lid="'+esc(x.id)+'">复制</button> <button data-v8="end" data-lid="'+esc(x.id)+'">结束</button>'+(x.claims===0?' <button data-v8="delete" data-lid="'+esc(x.id)+'">删除</button>':''):x.claims===0?'<button data-v8="delete" data-lid="'+esc(x.id)+'">删除</button>':'<span class="muted">已结束</span>';
-      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 6px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(x.name)+'">'+esc(x.name)+(ended?' <small class="muted">（已结束）</small>':'')+'</span><span style="white-space:nowrap">'+actions+'</span></div>';
-    }).join(''):'<div class="channelHint" style="border-top:1px solid #eee;margin-top:4px">暂无自定义链接</div>';
-    menu.innerHTML='<div class="channelHint">选择领券链接</div>'+presetHtml+customHtml+'<button class="customEntry" data-v8="create">＋ 自定义渠道</button><button data-v8="manage" style="color:#606266">管理自定义链接</button>';
+      const actions=x.status==='启用中'?'<button data-v8="copy-custom" data-lid="'+esc(x.id)+'">复制</button><button data-v8="more" data-lid="'+esc(x.id)+'">更多</button>':x.claims===0?'<button data-v8="more" data-lid="'+esc(x.id)+'">更多</button>':'<span class="muted">已结束</span>';
+      return '<div class="v8ChannelRow" data-link-row="'+esc(x.id)+'"><span title="'+esc(x.name)+'">'+esc(x.name)+(ended?' <small class="muted">（已结束）</small>':'')+'</span><span>'+actions+'</span></div>';
+    }).join(''):'<div class="channelHint v8Divider">暂无自定义链接</div>';
+    menu.innerHTML='<div class="channelHint">选择领券链接</div>'+general+presetHtml+customHtml+'<button class="customEntry" data-v8="create">＋ 自定义渠道</button>';
     document.body.appendChild(menu);
     const r=e.currentTarget.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(r.left,innerWidth-menu.offsetWidth-8))+'px';menu.style.top=Math.max(8,Math.min(r.bottom+5,innerHeight-menu.offsetHeight-8))+'px';
     menu.onclick=function(ev){
       ev.stopPropagation();const a=ev.target.closest('[data-v8]');if(!a)return;const act=a.dataset.v8,lid=a.dataset.lid;
+      if(act==='copy-default'){copyCouponLink(id,lid);closeChannelMenu();}
+      if(act==='end-default'){disableCouponLink(id,lid);closeChannelMenu();}
       if(act==='copy-preset'){copyClaim(id,a.dataset.key);closeChannelMenu();}
       if(act==='copy-custom'){copyCouponLink(id,lid);closeChannelMenu();}
+      if(act==='more'){
+        const row=a.closest('[data-link-row]');row.querySelector('.v8ActionMenu')?.remove();
+        const x=linkRecords(d).find(v=>v.id===lid),canDelete=x&&x.claims===0;
+        row.insertAdjacentHTML('beforeend','<span class="v8ActionMenu"><button data-v8="end" data-lid="'+esc(lid)+'">结束</button>'+(canDelete?'<button data-v8="delete" data-lid="'+esc(lid)+'">删除</button>':'')+'</span>');
+      }
       if(act==='end'){disableCouponLink(id,lid);closeChannelMenu();}
       if(act==='delete'){deleteCouponLink(id,lid);closeChannelMenu();}
       if(act==='create'){closeChannelMenu();createCouponLink(id);}
-      if(act==='manage'){closeChannelMenu();go('detail',id);}
     };
   };
 })();
