@@ -287,4 +287,56 @@ switchTab=function(t){
   };
   window.addEventListener("hashchange",openClaimLink);
 })();
+</script><script>
+(function(){
+  const views={single_store:'单店视角',chain_hq:'连锁总部视角',chain_store:'连锁门店视角'};
+  let orgView=localStorage.getItem('gpos_org_view')||'single_store';
+  const sourceOf=d=>d.couponScope||d.ownerScope||'总部';
+  const sourceOptions='<option value="">券来源</option><option value="总部">总部</option><option value="门店">门店</option>';
+  function addViewSelector(){
+    if(document.getElementById('orgView'))return;
+    const sw=document.getElementById('portalSwitch');
+    if(!sw)return;
+    sw.insertAdjacentHTML('afterend','<select id="orgView" title="组织视角" style="color:#606266;padding:7px 10px;border:1px solid #dcdfe6;border-radius:4px;background:#fff;font:inherit"><option value="single_store">单店视角</option><option value="chain_hq">连锁总部视角</option><option value="chain_store">连锁门店视角</option></select>');
+    const sel=document.getElementById('orgView'); sel.value=orgView;
+    sel.addEventListener('change',()=>{orgView=sel.value;localStorage.setItem('gpos_org_view',orgView);renderList()});
+  }
+  function viewRows(){
+    const search=document.getElementById('search')?.value||'';
+    const type=document.getElementById('typeFilter')?.value||'';
+    const mode=document.getElementById('modeFilter')?.value||'';
+    const status=document.getElementById('statusFilter')?.value||'';
+    return db.filter(d=>(portal==='crm'?d.mode==='member':d.mode!=='member')&&d.couponName.includes(search)&&(!type||d.type===type)&&(!mode||d.mode===mode)&&(!status||d.status===status));
+  }
+  function decorateStoreSource(){
+    const section=document.querySelector('#workspace section'); if(!section)return;
+    section.querySelector('[data-org-source]')?.remove();
+    section.querySelectorAll('[data-org-source-cell],[data-org-source-head]')?.forEach(x=>x.remove());
+    const table=section.querySelector('table'); if(!table)return;
+    const trs=[...table.querySelectorAll('tbody tr')];
+    if(orgView!=='chain_store')return;
+    const bar=section.querySelector('.toolbar');
+    if(bar){const s=document.createElement('select');s.dataset.orgSource='1';s.innerHTML=sourceOptions;s.title='按创建组织筛选';s.addEventListener('change',applySourceFilter);bar.appendChild(s)}
+    const head=table.querySelector('thead tr');
+    const timeHead=[...head.children].find(x=>x.textContent.trim()==='创建时间');
+    const th=document.createElement('th');th.textContent='券来源';th.dataset.orgSourceHead='1';
+    if(timeHead)head.insertBefore(th,timeHead);else head.appendChild(th);
+    const data=viewRows();
+    trs.forEach((tr,i)=>{const d=data[i];if(!d)return;const td=document.createElement('td');td.textContent=sourceOf(d);td.dataset.orgSourceCell='1';const timeCell=[...tr.children][4];if(timeCell)tr.insertBefore(td,timeCell);else tr.appendChild(td);if(sourceOf(d)==='总部'){[...tr.querySelectorAll('a')].filter(a=>a.textContent.trim()==='结束').forEach(a=>{a.removeAttribute('onclick');a.textContent='仅可查看';a.style.color='#909399';a.style.cursor='default'})}});
+    applySourceFilter();
+  }
+  function applySourceFilter(){
+    const s=document.querySelector('[data-org-source]'); if(!s)return;
+    const data=viewRows(); const rows=[...document.querySelectorAll('#workspace table tbody tr')];
+    rows.forEach((tr,i)=>{tr.hidden=!!(s.value&&data[i]&&sourceOf(data[i])!==s.value)});
+  }
+  const baseRenderList=window.renderList;
+  window.renderList=function(){baseRenderList();addViewSelector();decorateStoreSource()};
+  addViewSelector();
+  const baseSave=window.saveCoupon;
+  if(baseSave){window.saveCoupon=function(data){if(data&&data.append)data.append('couponScope',orgView==='chain_store'?'门店':'总部');baseSave(data);const d=db[0];if(d){d.couponScope=orgView==='chain_store'?'门店':'总部';persist()}}}
+  document.getElementById('orgView')?.addEventListener('change',()=>{if(typeof window.renderList==='function')window.renderList()});
+  if(typeof window.renderList==='function')window.renderList();
+})();
 </script></html>
+
