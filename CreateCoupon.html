@@ -374,8 +374,8 @@ switchTab=function(t){
       if(act==='copy-custom'){copyCouponLink(id,lid);closeChannelMenu();}
       if(act==='more'){
         const row=a.closest('[data-link-row]');row.querySelector('.v8ActionMenu')?.remove();
-        const x=linkRecords(d).find(v=>v.id===lid),canDelete=x&&x.claims===0;
-        row.insertAdjacentHTML('beforeend','<span class="v8ActionMenu"><button data-v8="end" data-lid="'+esc(lid)+'">结束</button>'+(canDelete?'<button data-v8="delete" data-lid="'+esc(lid)+'">删除</button>':'')+'</span>');
+        const x=linkRecords(d).find(v=>v.id===lid),canDelete=x&&x.claims===0,canEnd=x&&x.status==='启用中';
+        row.insertAdjacentHTML('beforeend','<span class="v8ActionMenu">'+(canEnd?'<button data-v8="end" data-lid="'+esc(lid)+'">结束</button>':'')+(canDelete?'<button data-v8="delete" data-lid="'+esc(lid)+'">删除</button>':'')+'</span>');
       }
       if(act==='end'){disableCouponLink(id,lid);closeChannelMenu();}
       if(act==='delete'){deleteCouponLink(id,lid);closeChannelMenu();}
