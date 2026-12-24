@@ -146,7 +146,7 @@ switchTab=function(t){
     if(custom.length>=10)return alert("每张优惠券最多创建10条自定义链接");
     document.getElementById("customOverlay")?.remove();
     const el=document.createElement("div");el.id="customOverlay";
-    el.innerHTML='<div class="customDialog"><h3>创建领券链接</h3><label>链接名称 *</label><input id="v7LinkName" maxlength="50" placeholder="请输入链接名称"><p class="hint">URL由系统自动生成，创建后不可修改。</p><p id="v7LinkError" style="color:#d33"></p><div style="text-align:right"><button id="v7LinkCancel">取消</button> <button class="primary" id="v7LinkSave">保存</button></div></div>';
+    el.innerHTML='<div class="customDialog"><h3>创建领券链接</h3><label>链接名称 *</label><input id="v7LinkName" maxlength="50" placeholder="请输入链接名称"><p class="hint">URL由系统自动生成；创建后不可修改。无领取记录的链接可删除，已有领取记录的链接只能结束。</p><p id="v7LinkError" style="color:#d33"></p><div style="text-align:right"><button id="v7LinkCancel">取消</button> <button class="primary" id="v7LinkSave">保存</button></div></div>';
     document.body.appendChild(el);$("v7LinkName").focus();
     $("v7LinkCancel").onclick=()=>el.remove();
     $("v7LinkSave").onclick=()=>{
@@ -166,20 +166,20 @@ switchTab=function(t){
   };
   window.disableCouponLink=function(id,lid){
     const d=db.find(x=>x.id===id),x=d&&activeLink(d,lid);if(!x||x.status!=="启用中")return;
-    if(!confirm("停用后顾客将无法通过此链接领取，已领取的会员券不受影响。确认停用？"))return;
-    x.status="已停用";persist();switchTab("detail");
+    if(!confirm("结束后顾客将无法通过此链接新增领取，已领取的会员券不受影响。确认结束？"))return;
+    x.status="已结束";x.endedAt=new Date().toLocaleString();persist();switchTab("detail");
   };
   window.deleteCouponLink=function(id,lid){
-    const d=db.find(x=>x.id===id),x=d&&activeLink(d,lid);if(!x||x.status!=="已停用"||x.isDefault)return;
-    if(!confirm("删除后原链接不可访问且无法恢复，历史领取记录及统计数据保留。确认删除？"))return;
+    const d=db.find(x=>x.id===id),x=d&&activeLink(d,lid);if(!x||x.isDefault||x.claims>0||!['启用中','已结束','已停用'].includes(x.status))return;
+    if(!confirm("该链接尚无领取记录，删除后不可恢复。确认删除？"))return;
     x.status="已删除";x.deletedAt=new Date().toLocaleString();persist();switchTab("detail");
   };
 
   function renderLinkTable(d){
     const a=ensureLinks(d),ordered=[...a.filter(x=>x.isDefault),...a.filter(x=>!x.isDefault&&x.status!=="已删除").sort((x,y)=>new Date(y.created)-new Date(x.created))];
     return '<div class="detailsection actionhead">领券链接管理 <span><a id="v7CreateLink">＋ 创建链接</a></span></div><table><thead><tr><th>链接名称</th><th>链接地址</th><th>状态</th><th>领取数量</th><th>创建时间</th><th>操作</th></tr></thead><tbody>'+
-      ordered.map(x=>'<tr><td>'+esc(x.name)+'</td><td title="'+esc(x.url)+'" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.url)+'</td><td>'+esc(x.status)+'</td><td>'+x.claims+'</td><td>'+esc(x.created||"—")+'</td><td>'+(x.status==="启用中"?'<a data-v7="copy" data-id="'+x.id+'">复制链接</a>　<a data-v7="disable" data-id="'+x.id+'">停用</a>':x.status==="已停用"&&!x.isDefault?'<a data-v7="delete" data-id="'+x.id+'">删除</a>':"—")+'</td></tr>').join("")+
-      '</tbody></table><p class="hint">默认链接固定置顶；自定义链接按创建时间倒序。每张优惠券最多创建10条自定义链接。</p>';
+      ordered.map(x=>{const del=x.claims===0&&!x.isDefault&&(x.status==="启用中"||x.status==="已结束"||x.status==="已停用");const end=x.status==="启用中"&&!x.isDefault;const act=x.status==="启用中"?'<a data-v7="copy" data-id="'+x.id+'">复制链接</a>　'+(end?'<a data-v7="disable" data-id="'+x.id+'">结束</a>':'')+(del?'　<a data-v7="delete" data-id="'+x.id+'">删除</a>':''):del?'<a data-v7="delete" data-id="'+x.id+'">删除</a>':x.claims>0&&x.status!=="启用中"?'<span class="muted">有领取记录，不可删除</span>':'—';return '<tr><td>'+esc(x.name)+'</td><td title="'+esc(x.url)+'" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.url)+'</td><td>'+esc(x.status==="已停用"?"已结束":x.status)+'</td><td>'+x.claims+'</td><td>'+esc(x.created||"—")+'</td><td>'+act+'</td></tr>';}).join("")+ 
+      '</tbody></table><p class="hint">默认链接不可结束或删除；自定义链接可结束。无领取记录的自定义链接可删除；已有领取记录的链接只能结束并保留历史数据。每张优惠券最多创建10条自定义链接。</p>';
   }
   function qrSvgData(text){
     return new Promise(resolve=>{
@@ -337,6 +337,42 @@ switchTab=function(t){
   if(baseSave){window.saveCoupon=function(data){if(data&&data.append)data.append('couponScope',orgView==='chain_store'?'门店':'总部');baseSave(data);const d=db[0];if(d){d.couponScope=orgView==='chain_store'?'门店':'总部';persist()}}}
   document.getElementById('orgView')?.addEventListener('change',()=>{if(typeof window.renderList==='function')window.renderList()});
   if(typeof window.renderList==='function')window.renderList();
+})();
+</script><script>
+/* V8: expose custom claim-link lifecycle actions from the list menu. */
+(function(){
+  const presetKeys=new Set(['general','line','sms','whatsapp']);
+  function linkRecords(d){
+    const out=Array.isArray(d.links)?d.links.slice():[];
+    (d.channels||[]).forEach(c=>{if(!out.some(x=>x.id===c.key))out.push({id:c.key,name:c.name,url:claimURL(d,c.key),status:'启用中',created:d.created,isDefault:false});});
+    out.forEach(x=>{x.claims=(d.claims||[]).filter(c=>(c.channel||'general')===x.id).length;});
+    return out;
+  }
+  window.channelMenu=function(e,id){
+    e.stopPropagation();closeChannelMenu();
+    const d=db.find(x=>x.id===id);if(!d)return;
+    const menu=document.createElement('div');menu.id='channelMenu';menu.className='channelMenu';
+    const presets=channels(d).filter(c=>presetKeys.has(c.key));
+    const customs=linkRecords(d).filter(x=>!x.isDefault&&!presetKeys.has(x.id)&&x.status!=='已删除');
+    const presetHtml=presets.map(c=>'<button data-v8="copy-preset" data-key="'+esc(c.key)+'">'+esc(c.name)+' <span>复制</span></button>').join('');
+    const customHtml=customs.length?'<div class="channelHint" style="border-top:1px solid #eee;margin-top:4px">自定义链接</div>'+customs.map(x=>{
+      const ended=x.status==='已结束'||x.status==='已停用';
+      const actions=x.status==='启用中'?'<button data-v8="copy-custom" data-lid="'+esc(x.id)+'">复制</button> <button data-v8="end" data-lid="'+esc(x.id)+'">结束</button>'+(x.claims===0?' <button data-v8="delete" data-lid="'+esc(x.id)+'">删除</button>':''):x.claims===0?'<button data-v8="delete" data-lid="'+esc(x.id)+'">删除</button>':'<span class="muted">已结束</span>';
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 6px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(x.name)+'">'+esc(x.name)+(ended?' <small class="muted">（已结束）</small>':'')+'</span><span style="white-space:nowrap">'+actions+'</span></div>';
+    }).join(''):'<div class="channelHint" style="border-top:1px solid #eee;margin-top:4px">暂无自定义链接</div>';
+    menu.innerHTML='<div class="channelHint">选择领券链接</div>'+presetHtml+customHtml+'<button class="customEntry" data-v8="create">＋ 自定义渠道</button><button data-v8="manage" style="color:#606266">管理自定义链接</button>';
+    document.body.appendChild(menu);
+    const r=e.currentTarget.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(r.left,innerWidth-menu.offsetWidth-8))+'px';menu.style.top=Math.max(8,Math.min(r.bottom+5,innerHeight-menu.offsetHeight-8))+'px';
+    menu.onclick=function(ev){
+      ev.stopPropagation();const a=ev.target.closest('[data-v8]');if(!a)return;const act=a.dataset.v8,lid=a.dataset.lid;
+      if(act==='copy-preset'){copyClaim(id,a.dataset.key);closeChannelMenu();}
+      if(act==='copy-custom'){copyCouponLink(id,lid);closeChannelMenu();}
+      if(act==='end'){disableCouponLink(id,lid);closeChannelMenu();}
+      if(act==='delete'){deleteCouponLink(id,lid);closeChannelMenu();}
+      if(act==='create'){closeChannelMenu();createCouponLink(id);}
+      if(act==='manage'){closeChannelMenu();go('detail',id);}
+    };
+  };
 })();
 </script></html>
 
