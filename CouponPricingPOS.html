@@ -15,12 +15,12 @@
 @media(max-width:780px){.top{height:57px;padding:0 14px}.store{font-size:16px}.workspace{display:flex;flex-direction:column;padding:0 9px 9px;min-height:auto;gap:9px}.left,.right{height:auto;min-height:0}.leftbody{overflow:visible}.right{min-height:440px}.cart{min-height:150px}.cards{gap:8px}.offer{min-height:85px}.scan .sub{display:none}.modal{padding:19px}.topbutton{padding:7px 9px}.menugrid{grid-template-columns:repeat(2,1fr)}.memberbar{padding:13px 15px}.top .spacer{flex:1}.bottomnav{height:52px}.toast{bottom:26px}.pane{border-radius:11px}}
 @media(max-width:410px){.cards{grid-template-columns:1fr}.top .store{font-size:13px}.offer{min-height:65px}.section{margin-bottom:18px}.menuhead h2{font-size:18px}}
 
-.scenario-wrap{display:flex;align-items:center;gap:7px;color:#c4cbd6;font-size:12px}.scenario-wrap select{border:1px solid #556171;border-radius:7px;background:#303c4d;color:#fff;padding:8px 10px;font-size:13px;max-width:150px}.tabs.single button{width:100%}.code-entry{display:flex;align-items:center;gap:7px;color:var(--orange-dark);border:1px solid #f1d1b7;border-radius:7px;padding:8px 12px;font-size:14px;background:#fff9f5;white-space:nowrap;font-weight:600}.code-entry:hover{background:#fff0e4;border-color:var(--orange)}.codes-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:46px 14px;border:1px dashed #e1e5e9;border-radius:9px;color:var(--muted);font-size:13px;background:#fcfcfd}.codes-empty .symbol{font-size:34px;color:#bac3cb;line-height:1}.coupon-subtitle{font-size:12px;color:#85919b;margin:10px 0}.scaninput{text-transform:none;letter-spacing:1px}.scaninput::placeholder{letter-spacing:0;font:15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.examples{display:grid;grid-template-columns:1fr 1fr;gap:6px}.examples button{text-align:left;display:flex;flex-direction:column;gap:2px;padding:8px 9px}.example-code{font-family:ui-monospace,monospace;color:#556474;font-size:12px}.example-name{font-size:11px;color:#8893a0}@media(max-width:780px){.scenario-wrap span{display:none}.scenario-wrap select{max-width:126px;padding:7px}.top{gap:8px}.topbutton{font-size:11px}.codes-empty{padding:29px 12px}}
+.scenario-wrap{display:flex;align-items:center;gap:7px;color:#c4cbd6;font-size:12px}.scenario-wrap select{border:1px solid #556171;border-radius:7px;background:#303c4d;color:#fff;padding:8px 10px;font-size:13px;max-width:150px}.tabs.single button{width:100%}.code-entry{height:40px;display:inline-flex;align-items:center;gap:8px;color:var(--orange-dark);border:1px solid #f1c9a8;border-radius:8px;padding:0 14px;font-size:14px;background:#fff7f0;white-space:nowrap;font-weight:650}.code-entry:hover{background:#fff0e3;border-color:var(--orange)}.codes-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:46px 14px;border:1px dashed #e1e5e9;border-radius:9px;color:var(--muted);font-size:13px;background:#fcfcfd}.codes-empty .symbol{font-size:34px;color:#bac3cb;line-height:1}.coupon-subtitle{font-size:12px;color:#85919b;margin:10px 0}.scaninput{text-transform:none;letter-spacing:1px}.scaninput::placeholder{letter-spacing:0;font:15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.examples{display:grid;grid-template-columns:1fr 1fr;gap:6px}.examples button{text-align:left;display:flex;flex-direction:column;gap:2px;padding:8px 9px}.example-code{font-family:ui-monospace,monospace;color:#556474;font-size:12px}.example-name{font-size:11px;color:#8893a0}@media(max-width:780px){.scenario-wrap span{display:none}.scenario-wrap select{max-width:126px;padding:7px}.top{gap:8px}.topbutton{font-size:11px}.codes-empty{padding:29px 12px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><span class="logo" aria-label="GPOS"><i></i><i></i><i></i><i></i></span><span class="store">GPOS-Demo-Store</span><span class="spacer"></span><span class="topnote">算价演示 · 示例金额不含税费</span><label class="scenario-wrap"><span>演示门店</span><select id="scenario" aria-label="演示门店"><option value="all">完整营销活动</option><option value="code">仅券码券</option><option value="promo">仅促销活动</option><option value="none">无营销活动</option></select></label><button class="topbutton" id="reset">重置演示 ↻</button></header>
+<header class="top"><span class="logo" aria-label="GPOS"><i></i><i></i><i></i><i></i></span><span class="store">01stella-testA-gpos</span><span class="spacer"></span><span class="topnote">算价演示 · 示例金额不含税费</span><label class="scenario-wrap"><span>演示门店</span><select id="scenario" aria-label="演示门店"><option value="all">完整营销活动</option><option value="code">仅券码券</option><option value="promo">仅促销活动</option><option value="none">无营销活动</option></select></label><button class="topbutton" id="reset">重置演示 ↻</button></header>
 <main class="workspace">
 <section class="pane left" aria-label="售卖菜单及优惠">
 <div class="leftbody" id="leftbody"></div>
@@ -45,7 +45,7 @@ const products=[
 {id:"donut",name:"原味甜甜圈",price:3000,note:"单个"},
 {id:"rice",name:"米饭",price:1500,note:"单份"}
 ];
-const members=[{id:"vv",name:"会员 A",initial:"A",discount:10,tier:"Gold · 9 折"},{id:"andy",name:"会员 B",initial:"B",discount:0,tier:"普通会员 · 无等级折扣"}];
+const members=[{id:"vv",name:"VV",initial:"VV",discount:10,tier:"Gold · 9 折"},{id:"andy",name:"Andy",initial:"A",discount:0,tier:"普通会员 · 无等级折扣"}];
 const offers=[
 {id:"promo20",kind:"promo",name:"整单8折",metric:"8折",detail:"整单优惠 · 永久有效",type:"percent",percent:20},
 {id:"promo10",kind:"promo",name:"午餐9折",metric:"9折",detail:"满 ฿50 可用 · 全部商品",type:"percent",percent:10,min:5000},
@@ -203,7 +203,7 @@ function benefitsBody(){
  const generalPart=generals.length?(mems.length?'<div class="coupon-subtitle">通用券</div>':"")+'<div class="cards">'+generals.map(offerCard).join("")+'</div>':"";
  const memberPart=mems.length?'<div class="coupon-subtitle">会员券 · '+m.name+'</div><div class="cards">'+mems.map(offerCard).join("")+'</div>':"";
  const emptyPart=code&&!generals.length&&!mems.length?'<div class="codes-empty"><div class="symbol">🎟</div><div>暂无可直接选择的优惠券</div><div>可通过添加券码使用优惠券</div></div>':"";
- const couponPart=generals.length||mems.length||code?'<div class="section"><div class="sectionhead"><h2>优惠券</h2>'+(code?'<button class="code-entry" id="scan"><span class="bars"><i></i><i></i><i></i><i></i></span>＋ 添加券码</button>':"")+'</div>'+generalPart+memberPart+emptyPart+'</div>':"";
+ const couponPart=generals.length||mems.length||code?'<div class="section"><div class="sectionhead"><h2>优惠券</h2>'+(code?'<button class="code-entry" id="scan"><span class="bars"><i></i><i></i><i></i><i></i></span>扫码/输入券码</button>':"")+'</div>'+generalPart+memberPart+emptyPart+'</div>':"";
  return note+promoPart+couponPart;
 }
 function manualBody(){
@@ -257,3 +257,4 @@ render();
 </script>
 </body>
 </html>
+
