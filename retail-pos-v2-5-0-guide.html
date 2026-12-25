@@ -145,19 +145,26 @@ figure.shot.pos { max-width: 720px; margin-left: auto; margin-right: auto; }
 @media (max-width: 640px) {
   .wrap { padding: 12px 10px 48px; }
   header.top h1 { font-size: 20px; }
-  .feat-table, .feat-table tbody, .feat-table tr, .feat-table td { display: block; width: 100%; }
+  .feat-table { display: block; width: 100%; border-collapse: separate; border-spacing: 0; background: transparent; box-shadow: none; }
+  .feat-table tbody { display: block; width: 100%; }
   .feat-table thead { display: none; }
-  .feat-table tr { border-bottom: 6px solid var(--bg); border-radius: 8px; }
-  .feat-table td { border-bottom: 1px solid var(--line); }
-  .feat-table td:last-child { border-bottom: 0; }
-  .feat-table .no { width: auto; }
+  .feat-table tr.grp { display: block; width: 100%; margin: 12px 0 6px; border-radius: 9px; overflow: hidden; }
+  .feat-table tr.grp td { display: block; width: auto; padding: 9px 12px; border: 0; }
+  .feat-table tr:not(.grp) { display: block; width: 100%; margin: 0 0 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .feat-table tr:not(.grp) td { display: block; width: auto !important; border-bottom: 0; background: var(--card); }
+  .feat-table tr:not(.grp) td.no { padding: 9px 12px 0; font-size: 12px; color: var(--ink-3); }
   .feat-table .no::before { content: "No. "; }
   body[data-lang="zh"] .feat-table .no::before { content: "编号 "; }
-  body[data-lang="en"] .feat-table .mod::before { content: "Feature · "; color: var(--ink-3); }
-  body[data-lang="zh"] .feat-table .mod::before { content: "功能 · "; color: var(--ink-3); }
-  .feat-table .ep { display: block; }
+  .feat-table tr:not(.grp) td.mod { padding: 3px 12px 5px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  body[data-lang="en"] .feat-table .mod::before { content: "Feature · "; color: var(--ink-3); font-size: 11px; font-weight: 500; }
+  body[data-lang="zh"] .feat-table .mod::before { content: "功能 · "; color: var(--ink-3); font-size: 11px; font-weight: 500; }
+  .feat-table tr:not(.grp) td.ep { padding: 0 12px 9px; font-size: 12px; color: var(--ink-2); }
   body[data-lang="en"] .feat-table .ep::before { content: "Endpoints · "; color: var(--ink-3); }
   body[data-lang="zh"] .feat-table .ep::before { content: "涉及端 · "; color: var(--ink-3); }
+  .feat-table tr:not(.grp) td:last-child { padding: 10px 12px 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.7; }
+  body[data-lang="en"] .feat-table tr:not(.grp) td:last-child::before { content: "Description"; }
+  body[data-lang="zh"] .feat-table tr:not(.grp) td:last-child::before { content: "功能说明"; }
+  .feat-table tr:not(.grp) td:last-child::before { display: block; margin-bottom: 4px; color: var(--ink-3); font-size: 11px; font-weight: 500; }
   .ep-legend { font-size: 12px; }
   .tabs button { font-size: 14px; letter-spacing: 0; padding: 10px 0; }
   figure.shot.pos { max-width: 100%; }
